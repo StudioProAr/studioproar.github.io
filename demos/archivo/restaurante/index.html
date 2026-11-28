@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Muestra de diseño de StudioProAr. Negocio ficticio.">
+<title>El Fogón · Parrilla a la leña en Victoria</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#131110;--card:#1c1917;--ink:#f3ece4;--soft:#b3a79b;--line:#352e29;--acc:#ff6a2b;--brasa:#ffb27a;--disp:'Bebas Neue',Impact,sans-serif;--body:'Libre Franklin',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--body)}
+a{color:var(--brasa)}
+.in{max-width:1180px;margin:0 auto;padding:0 22px}
+.demo{display:none}
+nav{position:absolute;top:auto;left:0;right:0;z-index:5}
+nav .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;flex-wrap:wrap}
+.brand{font:400 34px/1 var(--disp);letter-spacing:.06em}.brand small{display:block;font:500 11px var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--brasa)}
+nav ul{list-style:none;display:flex;gap:20px;margin:0;padding:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase}nav ul a{color:var(--ink);text-decoration:none;opacity:.8}nav ul a:hover{opacity:1}
+/* portada cinemática a pantalla completa */
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .ph-hero{position:absolute;inset:0;z-index:-2;animation:kb 22s ease-in-out infinite alternate;transform-origin:60% 40%}
+.hero .ph-hero em{display:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,17,16,.55) 0%,rgba(19,17,16,.15) 35%,rgba(19,17,16,.92) 88%)}
+@keyframes kb{to{transform:scale(1.14) translate(-2%,-1%)}}
+.hero .in{width:100%;padding-block:120px 60px;display:block}
+.hero h1{font:400 clamp(64px,13vw,190px)/.85 var(--disp);letter-spacing:.01em;margin:0 0 18px;max-width:10ch;text-shadow:0 10px 40px rgba(0,0,0,.4)}
+.hero p{max-width:46ch;font-size:18px;color:#e8ddd2;margin:0 0 24px}
+.horario{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--brasa)!important;margin-top:22px!important}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font:600 14px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:14px 24px;border-radius:2px;cursor:pointer;border:0}
+.btn-a{background:var(--acc);color:#1a0d05}.btn-b{background:transparent;color:var(--ink);border:1px solid rgba(243,236,228,.5)}
+section{padding-block:90px}
+.head{margin-bottom:30px}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--brasa);margin:0 0 10px}
+h2{font:400 clamp(48px,8vw,96px)/.9 var(--disp);margin:0;letter-spacing:.01em}
+.lead{max-width:62ch;color:var(--soft);margin:14px 0 0}
+/* bloques apilados */
+#carta,#mediodia,#salon,#reservas{position:relative}
+@media (min-width:900px){#carta .in,#salon .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}#carta .head,#salon .head{position:sticky;top:40px}}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;color:var(--soft);font:400 24px var(--disp);letter-spacing:.06em;padding:8px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.item{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .n{font-weight:600}.item .d{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.item .fill{flex:1}.item .p{font:400 24px var(--disp);color:var(--brasa);white-space:nowrap}
+.aviso{font-size:14px;color:var(--soft);margin-top:18px}
+.menu-dia{display:grid;gap:20px;grid-template-columns:1fr auto;align-items:center;background:linear-gradient(110deg,#2a1a10,#1c1917);border:1px solid var(--line);padding:clamp(24px,5vw,56px)}
+.menu-dia h3{font:400 clamp(40px,6vw,72px)/.9 var(--disp);margin:0 0 10px}.menu-dia p{color:var(--soft);margin:0;max-width:50ch}
+.precio{font:400 clamp(48px,7vw,84px)/.9 var(--disp);color:var(--acc);text-align:right}.precio span{display:block;font:500 12px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+@media (max-width:620px){.menu-dia{grid-template-columns:1fr}.precio{text-align:left}}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+.ph{position:relative;background-color:var(--card)!important;overflow:hidden}
+.ph-sq{aspect-ratio:4/5}.gal .ph:nth-child(3n+1){aspect-ratio:1}
+.ph em{position:absolute;left:12px;bottom:10px;font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase;background:rgba(19,17,16,.7);padding:4px 8px}
+.info{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));background:var(--line);border:1px solid var(--line)}
+.bloque{background:var(--bg);padding:24px}.bloque h3{font:400 30px var(--disp);letter-spacing:.04em;margin:0 0 6px;color:var(--brasa)}.bloque p{margin:0;color:var(--soft)}.bloque b{color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font:400 28px var(--disp);letter-spacing:.03em;list-style:none}summary::after{content:" +";color:var(--acc)}details[open] summary::after{content:" –"}details p{color:var(--soft);margin:8px 0 0;max-width:70ch}
+.cierre{background:var(--acc);color:#1a0d05}
+.cierre .in{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cierre h2{color:#1a0d05}.cierre .btn-a{background:#1a0d05;color:var(--ink)}
+.dato b{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:22px;font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.hero .ph-hero{animation:none}}
+</style>
+</head>
+<body>
+<div style="background:#fff3cd;color:#5c4400;text-align:center;font:600 13px/1.4 system-ui,sans-serif;padding:8px 12px;border-bottom:1px solid #e6cf85">Muestra de diseño · negocio ficticio · fotos de ejemplo; en tu web van las de tu negocio · <a href="https://studioproar.github.io/" style="color:inherit">Quiero una web así →</a></div>
+
+
+<div class="demo">Sitio de muestra · Negocio ficticio creado para mostrar el diseño</div>
+
+<nav>
+  <div class="in">
+    <div class="brand">El Fogón<small>Parrilla a la leña</small></div>
+    <ul>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#mediodia">Mediodía</a></li>
+      <li><a href="#salon">El salón</a></li>
+      <li><a href="#reservas">Reservas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div>
+      <h1>Fuego lento, mesa larga.</h1>
+      <p>Parrilla a la leña, pastas amasadas en casa y mesas largas para comer en familia. En Victoria desde 2004.</p>
+      <div class="btns">
+        <a class="btn btn-a" href="#reservas">Reservar mesa</a>
+        <a class="btn btn-b" href="#carta">Ver la carta</a>
+      </div>
+      <p class="horario">Martes a domingo · Mediodía de 12 a 16 · Noche de 20 a 00:30<br>Lunes cerrado</p>
+    </div>
+    <div class="ph ph-hero" role="img" aria-label="Carne a la parrilla" style="background:url('https://res.cloudinary.com/f7ugfcbs/image/upload/f_auto,q_auto,w_1600/portadas-hd/parrilla') center/cover no-repeat"><em>Carne a la parrilla</em></div>
+  </div>
+</header>
+
+<section id="carta">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">La carta</p>
+      <h2>Qué se come acá</h2>
+      <p class="lead">Precios actualizados al 28 de octubre. Todas las carnes son de ternera y se sirven con una guarnición a elección.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Secciones de la carta" id="tabs"></div>
+    <div class="carta" id="carta-lista" role="tabpanel" aria-live="polite"></div>
+    <p class="aviso">Cubierto $2.400 por persona, incluye pan casero y chimichurri. Descorche de vino propio $8.000 por botella. Consultá por opciones sin TACC y vegetarianas.</p>
+  </div>
+</section>
+
+<section id="mediodia">
+  <div class="in">
+    <div class="menu-dia">
+      <div>
+        <h3>Menú del mediodía</h3>
+        <p>De martes a viernes, de 12 a 15. Plato principal a elección entre cuatro opciones del día, postre y bebida. Incluye el cubierto.</p>
+      </div>
+      <div class="precio">$16.500<span>Por persona</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="salon">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">El lugar</p>
+      <h2>El salón</h2>
+      <p class="lead">Sesenta cubiertos adentro y veinte en la vereda. Salón del fondo disponible para grupos de hasta treinta personas.</p>
+    </div>
+    <div class="gal">
+      <div class="ph ph-sq" role="img" aria-label="Mesas puestas" style="background:url('https://images.unsplash.com/photo-1744776411221-702f2848b0b2?w=800&q=70&auto=format&fit=crop') center/cover no-repeat"><em>Mesas puestas</em></div>
+      <div class="ph ph-sq" role="img" aria-label="Bife con papas" style="background:url('https://images.unsplash.com/photo-1778855400007-37cbd89592ef?w=800&q=70&auto=format&fit=crop') center/cover no-repeat"><em>Bife con papas</em></div>
+      <div class="ph ph-sq" role="img" aria-label="Ravioles caseros" style="background:url('https://images.unsplash.com/photo-1748797295296-4f52f39209fd?w=800&q=70&auto=format&fit=crop') center/cover no-repeat"><em>Ravioles caseros</em></div>
+      <div class="ph ph-sq" role="img" aria-label="Salón de madera" style="background:url('https://images.unsplash.com/photo-1702677413541-ffc41d8c08b3?w=800&q=70&auto=format&fit=crop') center/cover no-repeat"><em>Salón de madera</em></div>
+      <div class="ph ph-sq" role="img" aria-label="Flan casero" style="background:url('https://images.unsplash.com/photo-1752245055475-8b7c3b4756ac?w=800&q=70&auto=format&fit=crop') center/cover no-repeat"><em>Flan casero</em></div>
+      <div class="ph ph-sq" role="img" aria-label="Tabla para compartir" style="background:url('https://images.unsplash.com/photo-1784923000569-d258530c4f9b?w=800&q=70&auto=format&fit=crop') center/cover no-repeat"><em>Tabla para compartir</em></div>
+    </div>
+  </div>
+</section>
+
+<section id="reservas">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Para tener en cuenta</p>
+      <h2>Reservas e información</h2>
+    </div>
+    <div class="info">
+      <div class="bloque"><h3>Reservas</h3><p>Por WhatsApp hasta dos horas antes. Los fines de semana conviene reservar con anticipación: la noche del sábado se llena.</p></div>
+      <div class="bloque"><h3>Grupos y eventos</h3><p>Salón del fondo para hasta <b>30 personas</b>, con menú cerrado a convenir. Se reserva con seña.</p></div>
+      <div class="bloque"><h3>Cómo llegar</h3><p>Av. Mitre 0000, Victoria, San Fernando. A tres cuadras de la estación. Estacionamiento sobre la calle lateral.</p></div>
+      <div class="bloque"><h3>Formas de pago</h3><p>Efectivo, débito, crédito y transferencia. <b>10% de descuento</b> abonando en efectivo o por transferencia.</p></div>
+      <div class="bloque"><h3>Para llevar</h3><p>Todos los platos se preparan para retirar por el local. Pedidos por WhatsApp con 30 minutos de anticipación.</p></div>
+      <div class="bloque"><h3>Accesibilidad</h3><p>Acceso sin escalones por la puerta principal y baño adaptado. Se permiten mascotas en la vereda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <div class="head"><p class="eyebrow">Consultas frecuentes</p><h2>Preguntas</h2></div>
+    <details open><summary>¿Hacen delivery?</summary><p>Trabajamos con retiro por el local y con las aplicaciones de reparto de la zona. Los pedidos directos por WhatsApp tienen el precio de carta, sin recargo de aplicación.</p></details>
+    <details><summary>¿Se puede ir sin reserva?</summary><p>Sí, siempre guardamos mesas sin reservar. En los horarios pico del fin de semana puede haber espera de veinte o treinta minutos.</p></details>
+    <details><summary>¿Tienen opciones vegetarianas?</summary><p>Sí: pastas con salsas sin carne, provoleta, tortilla, ensaladas y guarniciones. La parrilla y la plancha de verduras son sectores separados.</p></details>
+    <details><summary>¿Los ñoquis del 29 están en la carta?</summary><p>Todos los 29 hacemos ñoquis caseros con tres salsas a elección, a precio promocional. Se agota temprano, conviene reservar.</p></details>
+    <details><summary>¿Se puede llevar vino propio?</summary><p>Sí, con un descorche de $8.000 por botella. También tenemos carta de vinos de bodegas chicas, por copa y por botella.</p></details>
+  </div>
+</section>
+
+<section class="cierre" id="contacto">
+  <div class="in">
+    <div>
+      <h2>Te esperamos</h2>
+      <p class="dato" style="max-width:38ch;margin-top:10px">Reservá tu mesa por WhatsApp y te confirmamos en el momento.</p>
+      <div class="btns" style="margin-top:17px"><a class="btn btn-a" href="#contacto">Reservar por WhatsApp</a></div>
+    </div>
+    <div>
+      <p class="dato"><b>Dirección</b>Av. Mitre 0000, Victoria<br>San Fernando, Buenos Aires</p>
+      <p class="dato" style="margin-top:15px"><b>Horarios</b>Mar a Dom · 12 a 16 y 20 a 00:30<br>Lunes cerrado</p>
+    </div>
+    <div>
+      <p class="dato"><b>Teléfono</b>11 0000-0000</p>
+      <p class="dato" style="margin-top:15px"><b>Instagram</b>@elfogon.victoria</p>
+      <p class="dato" style="margin-top:15px"><b>Correo</b>reservas@elfogon.example</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="in"><span>Parrilla El Fogón · Victoria, San Fernando</span><span>Sitio de muestra</span></div></footer>
+
+<script>
+const CARTA={
+ "Entradas":[
+  ["Provoleta a la parrilla","Con orégano, aceite de oliva y tomates secos","9.800"],
+  ["Empanadas de carne cortada a cuchillo","Unidad. Mínimo tres","2.600"],
+  ["Mollejas al limón","Doradas a la parrilla, con limón y sal gruesa","16.400"],
+  ["Chorizo y morcilla","Media y media, con pan casero","7.900"],
+  ["Tabla de fiambres","Para dos. Jamón crudo, salame, quesos y aceitunas","21.000"]],
+ "Parrilla":[
+  ["Bife de chorizo","400 g aproximados","19.800"],
+  ["Ojo de bife","350 g, con hueso","21.500"],
+  ["Entraña","Fina, bien dorada por fuera","22.900"],
+  ["Asado de tira","Tira ancha, cocción lenta","18.600"],
+  ["Vacío","Con chimichurri de la casa","17.900"],
+  ["Matambrito de cerdo","A la pizza o a la provenzal","16.800"],
+  ["Parrillada para dos","Achuras, chorizo, vacío, asado y pollo","42.000"]],
+ "Pastas":[
+  ["Ravioles de osobuco","Con salsa de tomate y albahaca o fileto","15.400"],
+  ["Sorrentinos de jamón y queso","Con crema de hongos","16.200"],
+  ["Ñoquis de papa","Con la salsa que elijas","13.800"],
+  ["Tallarines al huevo","Amasados en casa, con tuco y pesto","13.200"],
+  ["Lasaña de carne","Porción generosa, gratinada al horno","16.900"]],
+ "Guarniciones":[
+  ["Papas fritas","Comunes o a caballo","6.400"],
+  ["Papas españolas","Con cebolla y morrón","7.200"],
+  ["Puré de calabaza","Con nuez moscada","6.800"],
+  ["Ensalada mixta","Lechuga, tomate y cebolla","6.200"],
+  ["Verduras a la plancha","De estación","7.600"]],
+ "Postres":[
+  ["Flan casero","Con dulce de leche, crema o mixto","6.900"],
+  ["Panqueque de dulce de leche","Flambeado a pedido","7.400"],
+  ["Queso y dulce","Batata o membrillo","6.200"],
+  ["Helado artesanal","Dos bochas a elección","6.500"],
+  ["Budín de pan","Con caramelo y pasas","6.400"]],
+ "Bebidas":[
+  ["Vino de la casa","Malbec o blend. Copa / botella","4.200 / 14.500"],
+  ["Vinos de bodegas chicas","Consultar carta de la semana","desde 19.000"],
+  ["Cerveza tirada","Pinta rubia o roja","5.800"],
+  ["Gaseosa o agua","Línea completa","3.600"],
+  ["Café","Pocillo o cortado","3.200"]]
+};
+const tabs=document.getElementById('tabs'),carta=document.getElementById("carta-lista"),claves=Object.keys(CARTA);
+claves.forEach((k,i)=>{
+  const b=document.createElement('button');
+  b.className='tab';b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.textContent=k;
+  b.addEventListener('click',()=>ver(i));
+  tabs.appendChild(b);
+});
+function ver(i){
+  const k=claves[i];
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+  carta.innerHTML=CARTA[k].map(x=>
+    '<div class="item"><span class="n">'+x[0]+'<span class="d">'+x[1]+'</span></span><span class="fill"></span><span class="p">$'+x[2]+'</span></div>'
+  ).join('');
+}
+ver(0);
+</script>
+
+<script>window.SPA_STATS={db:"https://studioproar-demos-default-rtdb.firebaseio.com",sitio:"fogon"};</script><script src="../../../stats.js" defer></script>
+</body>
+</html>
