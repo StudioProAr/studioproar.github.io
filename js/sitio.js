@@ -93,3 +93,36 @@ document.querySelectorAll('.copiar').forEach(b=>{
     document.querySelectorAll('.plan .precio').forEach(p=>io2.observe(p));
   }
 })();
+/* ---------- escalera de planes: celular que muestra cada plan (Inicio y Planes) ---------- */
+(function(){
+  const cajas=document.querySelectorAll('[data-escalera]');if(!cajas.length)return;
+  const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P=[
+    {n:'Plan 1 · Esencial',g:'Te encuentran en Google y te escriben por WhatsApp.',h:'<div class="esc-bar">Tu negocio<i></i></div><div class="esc-hero">Bienvenidos</div><div class="esc-l"></div><div class="esc-l c"></div><div class="esc-l m"></div><div class="esc-wa">Escribinos por WhatsApp</div><div class="esc-map">📍 Cómo llegar</div>'},
+    {n:'Plan 2 · Completa',g:'Mostrás todo: varias páginas, carta con fotos y QR en cada mesa.',h:'<div class="esc-bar">Tu negocio<i></i></div><div class="esc-tabs"><span>Inicio</span><span class="a">Carta</span><span>Fotos</span></div><div class="esc-item"><b>Milanesa napolitana</b>$9.800</div><div class="esc-item"><b>Bife de chorizo</b>$14.500</div><div class="esc-item"><b>Flan casero</b>$4.200</div><div class="esc-qr" aria-hidden="true"></div><div class="esc-cap">Escaneá y mirá la carta</div>'},
+    {n:'Plan 3 · Turnos, reservas o pedidos',g:'Tus clientes reservan solos y el turno queda confirmado al instante.',h:'<div class="esc-bar">Elegí tu turno<i></i></div><div class="esc-chips"><span>lun 1</span><span>mar 2</span><span>mié 3</span></div><div class="esc-chips"><span class="x">10:00</span><span>10:30</span><span class="esc-elige">11:00</span><span class="x">11:30</span><span>12:00</span><span>12:30</span></div><div class="esc-l c"></div><div class="esc-l m"></div><div class="esc-ok">✓ Turno confirmado<br>mié 3 · 11:00 h</div>'},
+    {n:'Plan 4 · Autogestionable',g:'Cambiás precios y fotos vos mismo, desde la app de tu negocio.',h:'<div class="esc-app">La app de tu negocio</div><div class="esc-item"><b>Corte</b><span class="esc-precio">$12.000</span></div><div class="esc-item"><b>Corte y barba</b><span class="esc-precio esc-edit"><span class="n1">$16.000</span><span class="n2">$17.500</span></span></div><div class="esc-item"><b>Perfilado</b><span class="esc-precio">$8.000</span></div><div class="esc-guardado">✓ Guardado: ya se ve en tu web</div>'}
+  ];
+  cajas.forEach(c=>{
+    c.innerHTML='<button type="button" class="esc-tel" aria-label="Ver el plan siguiente">'+P.map(p=>'<div class="esc-p" aria-hidden="true">'+p.h+'</div>').join('')+'</button><div class="esc-txt" aria-live="polite"><b></b><span></span></div><div class="esc-num" role="group" aria-label="Elegí un plan">'+P.map((p,i)=>'<button type="button" aria-label="'+p.n+'">'+(i+1)+'</button>').join('')+'</div>';
+    const pant=[...c.querySelectorAll('.esc-p')],nums=[...c.querySelectorAll('.esc-num button')],t=c.querySelector('.esc-txt');
+    let k=0,timer=null;
+    const ir=i=>{k=(i+P.length)%P.length;pant.forEach((x,j)=>{x.classList.toggle('on',j===k);});nums.forEach((x,j)=>x.setAttribute('aria-current',j===k));t.querySelector('b').textContent=P[k].n;t.querySelector('span').textContent=P[k].g;};
+    const auto=()=>{if(quieto)return;clearInterval(timer);timer=setInterval(()=>ir(k+1),3000);};
+    c.querySelector('.esc-tel').addEventListener('click',()=>{ir(k+1);auto();});
+    nums.forEach((b,i)=>b.addEventListener('click',()=>{ir(i);auto();}));
+    ir(0);
+    if(!quieto&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)auto();else{clearInterval(timer);timer=null;}})).observe(c);}
+  });
+})();
+/* ---------- Sistemas: los 3 pasos se encienden en orden y quedan encendidos ---------- */
+(function(){
+  const sis=[...document.querySelectorAll('.sist')];if(!sis.length)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('sist-anim');
+  const io=new IntersectionObserver(es=>es.forEach(x=>{
+    if(!x.isIntersecting)return;io.unobserve(x.target);
+    [...x.target.querySelectorAll('ol li')].forEach((li,i)=>setTimeout(()=>li.classList.add('on'),300+i*1200));
+  }),{threshold:.35});
+  sis.forEach(s=>io.observe(s));
+})();
