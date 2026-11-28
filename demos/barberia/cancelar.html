@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Cancelar turno</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--tx:#1d1b18;--su:#555;--caja:#f6f3ee;--ro:#b3261e;--ok:#1e7b3a}
+@media(prefers-color-scheme:dark){:root{--bg:#111214;--card:#1b1c20;--tx:#eceae6;--su:#a9a6a0;--caja:#25262b;--ro:#ff8a80;--ok:#7ddc9a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);display:grid;place-items:center;min-height:100vh;padding:16px}
+.c{background:var(--card);border-radius:18px;padding:24px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+h1{font-size:22px;margin:0 0 6px}p{margin:8px 0;color:var(--su)}.t{background:var(--caja);border-radius:12px;padding:14px;margin:16px 0;color:var(--tx)}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:var(--ro);color:#fff;font-size:16px;font-weight:600;cursor:pointer}button:disabled{opacity:.5}
+.ok{color:var(--ok);font-weight:600}.er{color:var(--ro)}a{color:inherit}
+</style></head><body>
+<div class="c"><h1>Cancelar turno</h1><div id="info"></div><div id="msg" role="status"></div></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>window.SPA_SIEMPRE_REAL=true;</script>
+<script src="../comun/fb-demos.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),g=function(k){return (q.get(k)||'').slice(0,80);};
+  var s=g('s'),id=g('id'),k=g('k'),ag=g('ag'),f=g('f'),i=+g('i'),n=g('n'),sv=g('sv');
+  var info=document.getElementById('info'),msg=document.getElementById('msg');
+  var esc=function(x){return String(x).replace(/[<>&"]/g,'');};
+  if(!/^[a-z0-9-]{1,30}$/.test(s)||!/^[A-Za-z0-9_-]{10,30}$/.test(id)||!/^[a-z2-9]{16}$/.test(k)||!/^[a-z0-9-]{1,30}$/.test(ag)||!/^\d{4}-\d\d-\d\d$/.test(f)){info.innerHTML='<p class="er">El link está incompleto. Escribile al negocio para cancelar.</p>';return;}
+  var d=new Date(f+'T12:00:00'),D=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var hh=String(Math.floor(i/60)).padStart(2,'0')+':'+String(i%60).padStart(2,'0');
+  info.innerHTML='<div class="t"><b>'+esc(n||'Tu turno')+'</b><br>'+(sv?esc(sv)+'<br>':'')+D[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+' a las '+hh+' h</div><p>Si lo cancelás, el horario queda libre para otra persona. No se puede deshacer.</p><button id="b">Sí, cancelar mi turno</button>';
+  var b=document.getElementById('b');
+  if(new Date(f+'T'+hh+':00').getTime()<Date.now()){b.disabled=true;msg.innerHTML='<p>Este turno ya pasó.</p>';return;}
+  if(!window.FIREBASE_CONFIG||!window.firebase){b.disabled=true;msg.innerHTML='<p class="er">No se pudo conectar. Probá más tarde.</p>';return;}
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  var db=firebase.database(),base='t3/'+s;
+  b.onclick=function(){
+    b.disabled=true;msg.textContent='Cancelando…';
+    db.ref(base+'/ocupados/'+ag+'/'+f).once('value').then(function(x){
+      var up={},TS=firebase.database.ServerValue.TIMESTAMP;
+      up[base+'/bajas/'+id]=k;up[base+'/turnos/'+id+'/estado']='cancelado';
+      up[base+'/historial/'+id+'/'+db.ref().push().key]={t:TS,quien:'cliente',que:'Canceló desde el link'};
+      x.forEach(function(m){if((m.val()||{}).id===id)up[base+'/ocupados/'+ag+'/'+f+'/'+m.key]=null;});
+      return db.ref().update(up);
+    }).then(function(){info.innerHTML='';msg.innerHTML='<p class="ok">Listo, tu turno quedó cancelado.</p><p>El horario ya está libre. Si querés, <a href="./'+(s==='eltano'?'?estilo=clasico':s==='alma'?'?estilo=mujer':'')+'#turnos">sacá otro turno</a>.</p>';},
+      function(){b.disabled=false;msg.innerHTML='<p class="er">No se pudo cancelar. Puede que ya esté cancelado o que el link no sea válido. Escribile al negocio.</p>';});
+  };
+})();
+</script></body></html>
