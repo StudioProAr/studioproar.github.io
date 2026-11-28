@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Muestra de diseño de StudioProAr (plan Esencial). Negocio ficticio.">
+<title>Ferretería La Llave</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a1a18'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='800' text-anchor='middle' fill='%23f2b705' font-family='Arial'%3EL%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>:root{--paper:#f3efe4;--card:#fbf8f0;--ink:#1b1a17;--soft:#5d594f;--line:#1b1a17;--acc:#d7261e;--amar:#ffd21f;--disp:'Oswald',Impact,sans-serif;--body:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--body);background-image:radial-gradient(rgba(27,26,23,.05) 1px,transparent 1px);background-size:4px 4px}
+a{color:var(--acc)}
+.in{max-width:1180px;margin:0 auto;padding:0 20px}
+.muestra{background:var(--ink);color:var(--paper);font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 10px}.muestra a{color:var(--amar);font-weight:700}
+/* cabezal de diario */
+nav{border-bottom:3px double var(--line)}
+nav .in{display:flex;flex-direction:column;align-items:center;gap:6px;padding-block:18px 10px}
+.logo{font:700 clamp(52px,11vw,124px)/.9 var(--disp);text-transform:uppercase;letter-spacing:-.01em;text-align:center}
+.logo b{color:var(--acc)}
+.fecha{display:flex;justify-content:space-between;width:100%;font:600 12px var(--disp);letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 0;margin-top:6px}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:4px 0 0;padding:0;font:600 14px var(--disp);text-transform:uppercase;letter-spacing:.08em}
+nav ul a{color:var(--ink);text-decoration:none}nav ul a:hover{color:var(--acc)}
+.eyebrow{font:700 13px var(--disp);letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px;color:var(--acc)}
+.hero .in{display:grid;grid-template-columns:1fr;gap:26px;padding-block:28px 40px;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.hero .in{grid-template-columns:1.1fr .9fr;column-rule:1px solid var(--line)}}
+.hero h1{font:700 clamp(46px,7.5vw,92px)/.92 var(--disp);text-transform:uppercase;margin:0 0 16px}
+.hero h1 em{font-style:normal;background:var(--amar);padding:0 .12em}
+.hero p{font-size:19px;margin:0 0 20px;max-width:48ch}
+.hero h1+p:first-letter{font:700 3.4em/0.8 var(--disp);float:left;margin:6px 8px 0 0;color:var(--acc)}
+.hero img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block;filter:grayscale(.25) contrast(1.05);border:1px solid var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font:700 16px var(--disp);text-transform:uppercase;letter-spacing:.06em;padding:12px 20px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn-b{background:var(--card);color:var(--ink)}
+.dato-rapido{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;border-top:2px solid var(--line);border-bottom:1px solid var(--line)}
+.dato-rapido div{padding:10px 8px;font-size:14px;border-right:1px solid var(--line)}.dato-rapido div:last-child{border:0}
+.dato-rapido b{display:block;font:700 18px var(--disp);text-transform:uppercase}
+section{padding-block:46px;border-bottom:1px solid var(--line)}
+.head{text-align:center;margin-bottom:26px}
+h2{font:700 clamp(36px,5.5vw,64px)/.95 var(--disp);text-transform:uppercase;margin:0}
+.lead{max-width:60ch;margin:10px auto 0;font-style:italic;color:var(--soft)}
+/* rubros como avisos del folleto, con sello */
+.rubros{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));border-top:2px solid var(--line);border-left:1px solid var(--line)}
+.rubro{position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px;background:var(--card)}
+.rubro img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:grayscale(.2)}
+.rubro h3{font:700 26px var(--disp);text-transform:uppercase;margin:12px 0 4px}
+.rubro p{margin:0;color:var(--soft)}
+.rubro::after{content:"N.º " counter(r);counter-increment:r;position:absolute;top:26px;right:22px;background:var(--amar);color:var(--ink);font:700 13px var(--disp);letter-spacing:.1em;padding:8px 10px;border:2px solid var(--ink);transform:rotate(8deg);transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.rubros{counter-reset:r}
+.js .rubro::after{transform:rotate(8deg) scale(.6);opacity:0}
+.js .rubro.vis::after{transform:rotate(8deg) scale(1);opacity:1}
+.band{background:var(--ink);color:var(--paper)}
+.band h2{color:var(--amar)}.band .eyebrow{color:var(--paper)}
+.servs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid #4a4840}
+.servs li{padding:18px;border-right:1px solid #4a4840;border-bottom:1px solid #4a4840}
+.servs b{display:block;font:700 22px var(--disp);text-transform:uppercase;color:var(--amar)}
+.servs span{color:#d9d4c6}
+.consulta .in{display:grid;gap:24px;grid-template-columns:1fr;align-items:center}
+@media (min-width:860px){.consulta .in{grid-template-columns:1fr 1fr}}
+.consulta h2{text-align:left}
+.marcas{font:600 14px var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.caja{display:flex;gap:10px;flex-wrap:wrap;background:var(--amar);border:2px solid var(--ink);padding:18px;box-shadow:6px 6px 0 var(--ink);position:relative}
+.caja input{flex:1;min-width:200px;font:17px var(--body);padding:12px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.donde{display:grid;gap:26px;grid-template-columns:1fr}
+@media (min-width:760px){.donde{grid-template-columns:1fr 1fr}}
+.donde b{display:block;font:700 14px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.horarios{width:100%;border-collapse:collapse}.horarios td{padding:9px 0;border-bottom:1px dashed var(--soft)}.horarios td:last-child{text-align:right;font-weight:600}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:22px 80px;font:600 13px var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.wa-flot{position:fixed;right:16px;bottom:16px;z-index:20;background:#25d366;color:#fff}
+@media (prefers-reduced-motion:reduce){.rubro::after{transition:none;transform:rotate(8deg);opacity:1}}
+</style>
+</head>
+<body>
+<div class="muestra">Muestra de diseño · negocio ficticio · fotos de ejemplo; en tu web van las de tu negocio · <a href="https://wa.me/5491126339350?text=Hola!%20Vi%20StudioProAr%20y%20quiero%20hacer%20una%20consulta.%20Mi%20duda%3A%20" target="_blank" rel="noopener">Quiero una web así →</a></div>
+
+<nav>
+  <div class="in">
+    <div class="logo">La <b>Llave</b></div>
+    <div class="fecha"><span>Ferretería de barrio</span><span id="hoy">Edición de hoy</span><span>San Fernando</span></div>
+    <ul>
+      <li><a href="#rubros">Qué vendemos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#consulta">Consultá stock</a></li>
+      <li><a href="#donde">Dónde estamos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="in">
+    <div>
+      <p class="eyebrow" style="color:var(--acc)">Ferretería de barrio · San Fernando</p>
+      <h1>Todo para <em>resolver</em> hoy</h1>
+      <p>Herramientas, pinturas, bulonería, plomería y jardín. Si no lo tenemos, te lo conseguimos. Preguntá por stock por WhatsApp y pasá a retirarlo.</p>
+      <div class="btns">
+        <a class="btn" href="#consulta">Consultar stock</a>
+        <a class="btn btn-b" href="#donde">Cómo llegar</a>
+      </div>
+      <div class="dato-rapido">
+        <div><b>Lun a sáb</b>Abierto todo el día</div>
+        <div><b>Corte de llaves</b>Al instante</div>
+        <div><b>Envíos</b>En la zona</div>
+      </div>
+    </div>
+    <img src="https://res.cloudinary.com/f7ugfcbs/image/upload/f_auto,q_auto,w_1600/portadas-hd/ferreteria" alt="Pared de la ferretería con herramientas colgadas">
+  </div>
+</header>
+
+<section id="rubros">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Qué vendemos</p>
+      <h2>Seis rubros, un solo local</h2>
+      <p class="lead">Lo de todos los días y lo que necesitás para esa obra que no esperaba.</p>
+    </div>
+    <div class="rubros">
+      <article class="rubro"><img src="https://images.unsplash.com/photo-1668874184010-87aa286683dd?auto=format&fit=crop&w=700&q=70" alt="Martillos" loading="lazy"><div><h3>Herramientas</h3><p>Manuales y eléctricas, de las marcas de siempre.</p></div></article>
+      <article class="rubro"><img src="https://images.unsplash.com/photo-1510016290251-68aaad49723e?auto=format&fit=crop&w=700&q=70" alt="Latas de pintura de colores" loading="lazy"><div><h3>Pinturas</h3><p>Látex, esmaltes y barnices. Hacemos el color que quieras.</p></div></article>
+      <article class="rubro"><img src="https://images.unsplash.com/photo-1525909002-1b05e0c869d8?auto=format&fit=crop&w=700&q=70" alt="Rodillos de pintura" loading="lazy"><div><h3>Accesorios de pintura</h3><p>Rodillos, pinceles, cintas y lijas.</p></div></article>
+      <article class="rubro"><img src="https://images.unsplash.com/photo-1613945831677-383c19ad7721?auto=format&fit=crop&w=700&q=70" alt="Tornillos sobre una mesa" loading="lazy"><div><h3>Bulonería</h3><p>Tornillos, tarugos, bulones y fijaciones por unidad o por caja.</p></div></article>
+      <article class="rubro"><img src="https://images.unsplash.com/photo-1529255848089-c4e456d166e0?auto=format&fit=crop&w=700&q=70" alt="Brocas" loading="lazy"><div><h3>Brocas y discos</h3><p>Para madera, metal y mampostería.</p></div></article>
+      <article class="rubro"><img src="https://images.unsplash.com/photo-1621272156568-7306716648df?auto=format&fit=crop&w=700&q=70" alt="Carretilla en un jardín" loading="lazy"><div><h3>Jardín</h3><p>Palas, rastrillos, mangueras y tijeras de podar.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="band">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Lo resolvemos en el mostrador</h2>
+    </div>
+    <ul class="servs">
+      <li><b>Corte de llaves</b><span>Copias en el momento, de puerta, candado y buzón.</span></li>
+      <li><b>Color a pedido</b><span>Llevás una muestra y te preparamos la pintura del mismo tono.</span></li>
+      <li><b>Corte a medida</b><span>Caños, varillas, cadenas y sogas al largo que necesites.</span></li>
+      <li><b>Envíos en la zona</b><span>Pedís por WhatsApp y te lo llevamos el mismo día.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="consulta" class="consulta">
+  <div class="in">
+    <div>
+      <p class="eyebrow" style="color:var(--acc)">Consultá stock</p>
+      <h2>¿Qué estás buscando?</h2>
+      <p>Escribilo y te respondemos si lo tenemos, cuánto sale y cuándo podés pasar.</p>
+      <p class="marcas">Stanley · Bahco · Alba · Sinteplast · Tramontina · Dewalt</p>
+    </div>
+    <form class="caja" id="f-consulta">
+      <label for="que" style="position:absolute;left:-9999px">Producto que buscás</label>
+      <input id="que" type="text" placeholder="Ej: mecha 8 mm para pared" autocomplete="off" maxlength="120">
+      <button class="btn" type="submit">Consultar</button>
+    </form>
+  </div>
+</section>
+
+<section id="donde">
+  <div class="in">
+    <div class="head">
+      <p class="eyebrow">Dónde estamos</p>
+      <h2>Pasá cuando quieras</h2>
+    </div>
+    <div class="donde">
+      <div>
+        <p><b>Dirección</b>Calle de ejemplo 0000<br>San Fernando, Buenos Aires</p>
+        <p><b>WhatsApp</b>11 2633-9350</p>
+        <p><b>Instagram</b>@ferreteria.lallave</p>
+        <a class="btn" id="wa" target="_blank" rel="noopener" href="#">Escribir por WhatsApp</a>
+      </div>
+      <div>
+        <p style="margin-bottom:6px"><b>Horarios</b></p>
+        <table class="horarios">
+          <tr><td>Lunes a viernes</td><td>8:00 a 13:00 · 15:00 a 19:30</td></tr>
+          <tr><td>Sábados</td><td>8:00 a 13:30</td></tr>
+          <tr><td>Domingos y feriados</td><td>Cerrado</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="in"><span>Ferretería La Llave · San Fernando</span><span>Sitio de muestra · plan Esencial</span></div></footer>
+
+<a class="btn wa-flot" id="wa-flot" target="_blank" rel="noopener" href="#">WhatsApp</a>
+
+<script>
+(function () {
+  const NUM = '5491126339350';
+  const wa = t => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
+  const saludo = 'Hola! Vi la muestra de la Ferretería La Llave (StudioProAr) y quiero consultar: ';
+  document.getElementById('wa').href = wa(saludo);
+  document.getElementById('wa-flot').href = wa(saludo);
+  document.getElementById('f-consulta').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const q = document.getElementById('que').value.trim();
+    window.open(wa(saludo + (q || 'tienen stock?')), '_blank', 'noopener');
+  });
+})();
+</script>
+<script>
+(function(){var D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],d=new Date(),h=document.getElementById('hoy');if(h)h.textContent=D[d.getDay()]+' '+d.getDate()+' de '+M[d.getMonth()];
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('js');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.05});
+[].forEach.call(document.querySelectorAll('.rubro'),function(r,i){r.style.transitionDelay=(i%3*90)+'ms';io.observe(r);});})();
+</script>
+<script>window.SPA_STATS={db:"https://studioproar-demos-default-rtdb.firebaseio.com",sitio:"ferreteria"};</script><script src="../../../stats.js" defer></script>
+</body>
+</html>

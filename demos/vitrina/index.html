@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="../../img/icono.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&display=swap">
 <title>Muestrario · StudioProAr</title>
 <style>
@@ -38,7 +38,7 @@ h3.pl{font-size:16px;margin:18px 0 8px;color:var(--su)}
 <nav class="ir" id="ir"></nav>
 <div id="rubros"></div>
 
-<h2 id="otras">Otras muestras (una por rubro)</h2>
+<h2 id="otras">Sistemas y otras muestras</h2>
 <div id="otros"></div>
 
 <p class="nota">Los turnos de la barbería (planes 3 y 4) van a una base de prueba; las demás muestras guardan solo en este navegador. Las apps de muestra tienen datos inventados y no piden clave; la app real de cada negocio es privada, con su usuario y contraseña.</p>
@@ -59,14 +59,14 @@ Object.keys(CATALOGO_R).forEach(function(r){var R=CATALOGO_R[r],pl={1:'Esencial'
 var h='',ir='';
 T.forEach(function(r){ir+='<a href="#r-'+r.id+'">'+r.n+'</a>';
   h+='<h2 id="r-'+r.id+'">'+r.n+'</h2><div class="planes">'+PT.map(function(p,i){return plan((i+1)+' · '+p[1],p[2]);}).join('')+'</div><div class="grid">'+r.est.map(function(x){
-    var w=function(p){return '../barberia/?'+(r.id==='barberia'?'':'rubro='+r.id+'&')+'estilo='+x[0]+'&plan='+p;},pa=function(p){return '../mi-negocio/?s='+x[1]+'&muestra=1&plan='+(p==='completa'?'esencial':p);};
+    var w=function(p){if(r.id==='nautica'&&x[1]==='mareaalta'&&p==='completa')return '../nautica/';return '../barberia/?'+(r.id==='barberia'?'':'rubro='+r.id+'&')+'estilo='+x[0]+'&plan='+p;},pa=function(p){return '../mi-negocio/?s='+x[1]+'&muestra=1&plan='+(p==='completa'?'esencial':p);};
     return '<div class="card"><h3><i class="sw" style="background:'+(COL[x[0]])+'"></i>'+x[2]+'</h3><p>'+x[3]+'</p>'+PT.map(function(p){return fila(p[1],w(p[0]),pa(p[0]));}).join('')+'</div>';}).join('')+'</div>';});
 C.forEach(function(r){ir+='<a href="#r-'+r.id+'">'+r.n+'</a>';var ks=Object.keys(r.planes).filter(function(k){return k!=='3'||!r.planes[4];}),NV={1:1,2:2,3:3,4:3,5:4},NM={1:'Esencial',2:'Completa',3:'Turnos, reservas o pedidos',4:'Autogestionable'};
   h+='<h2 id="r-'+r.id+'">'+r.n+'</h2><div class="planes">'+ks.map(function(k){return plan(NV[k]+' · '+NM[NV[k]],(r.desc&&r.desc[k])||({1:'Una página con lo esencial, WhatsApp y ubicación.',2:'Con fotos, categorías, galería y preguntas frecuentes.',3:'Carrito que llega armado al WhatsApp del local.',4:r.p4==='programado'?'Pedidos por la web; el cliente elige día y hora de retiro o entrega.':'Pedidos por la web y reserva de lugar con cupo.',5:'El dueño edita productos y precios, con resumen del mes.'})[k]);}).join('')+'</div><div class="grid">'+r.est.map(function(x){
     var w=function(p){return r.id==='ropa'?'../ropa/?estilo='+({parrilla:'femenina',cafe:'minimal',urbano:'urbano'}[x[0]]||'urbano')+'&plan='+p:'../gastronomia/?'+(r.id==='resto'?'':'rubro='+r.id+'&')+'estilo='+x[0]+'&plan='+p;},pa=function(p){return '../mi-negocio/?s='+x[1]+'&muestra=1&plan='+p;};
     return '<div class="card"><h3><i class="sw" style="background:'+(x[0]==='urbano'?'#f2c230':COL[x[0]])+'"></i>'+x[2]+'</h3><p>'+x[3]+'</p>'+ks.map(function(k){return fila(NV[k]+' · '+NM[NV[k]],w(k),pa(k));}).join('')+(r.mesa?fila('Mesa (QR)',w(5)+'&mesa=4',''):'')+'</div>';}).join('')+'</div>';});
 $('ir').innerHTML=ir+'<a href="#otras">Otras muestras</a>';$('rubros').innerHTML=h;
-var O=[['Gimnasio · App de socios (Ribera Training)','App','../gimnasio/','../gimnasio/app.html'],['Velas · Luciérnaga','Autogestionable','https://luciernaga-prueba.pages.dev/',''],['ISP · NetSur Fibra','Empresa','https://netsur-prueba.pages.dev/','']];
+var O=[['Sistema · Pedidos desde la mesa','Sistema','https://probar-pedidos-mesa.pages.dev/',''],['Sistema · Gimnasio: socios y fichaje (Ribera Training)','Sistema','../gimnasio/','../gimnasio/app.html'],['Velas · Luciérnaga','Autogestionable','https://luciernaga-prueba.pages.dev/',''],['ISP · NetSur Fibra','Empresa','https://netsur-prueba.pages.dev/','']];
 $('otros').innerHTML='<div class="grid otros">'+O.map(function(x){return '<div class="card"><h3>'+x[0]+'<span class="tag">'+x[1]+'</span></h3><div class="fila"><a class="b web" href="'+x[2]+'">Web</a>'+(x[3]?'<a class="b" href="'+x[3]+'">App</a>':'<span></span>')+'</div></div>';}).join('')+'</div>';
 </script>
 </body>

@@ -93,10 +93,11 @@ document.querySelectorAll('.copiar').forEach(b=>{
     document.querySelectorAll('.plan .precio').forEach(p=>io2.observe(p));
   }
 })();
-/* ---------- escalera de planes: celular que muestra cada plan (Inicio y Planes) ---------- */
+/* ---------- escalera de planes: celular que muestra cada plan (Inicio y Planes) ----------
+   Avanza solo cada 3 s en todos los equipos; se pausa solo con el mouse encima del celular.
+   Con movimiento reducido cambia igual, pero sin transiciones (cada pantalla en su estado final). */
 (function(){
   const cajas=document.querySelectorAll('[data-escalera]');if(!cajas.length)return;
-  const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const P=[
     {n:'Plan 1 · Esencial',g:'Te encuentran en Google y te escriben por WhatsApp.',h:'<div class="esc-bar">Tu negocio<i></i></div><div class="esc-hero">Bienvenidos</div><div class="esc-l"></div><div class="esc-l c"></div><div class="esc-l m"></div><div class="esc-wa">Escribinos por WhatsApp</div><div class="esc-map">📍 Cómo llegar</div>'},
     {n:'Plan 2 · Completa',g:'Mostrás todo: varias páginas, carta con fotos y QR en cada mesa.',h:'<div class="esc-bar">Tu negocio<i></i></div><div class="esc-tabs"><span>Inicio</span><span class="a">Carta</span><span>Fotos</span></div><div class="esc-item"><b>Milanesa napolitana</b>$9.800</div><div class="esc-item"><b>Bife de chorizo</b>$14.500</div><div class="esc-item"><b>Flan casero</b>$4.200</div><div class="esc-qr" aria-hidden="true"></div><div class="esc-cap">Escaneá y mirá la carta</div>'},
@@ -105,24 +106,29 @@ document.querySelectorAll('.copiar').forEach(b=>{
   ];
   cajas.forEach(c=>{
     c.innerHTML='<button type="button" class="esc-tel" aria-label="Ver el plan siguiente">'+P.map(p=>'<div class="esc-p" aria-hidden="true">'+p.h+'</div>').join('')+'</button><div class="esc-txt" aria-live="polite"><b></b><span></span></div><div class="esc-num" role="group" aria-label="Elegí un plan">'+P.map((p,i)=>'<button type="button" aria-label="'+p.n+'">'+(i+1)+'</button>').join('')+'</div>';
-    const pant=[...c.querySelectorAll('.esc-p')],nums=[...c.querySelectorAll('.esc-num button')],t=c.querySelector('.esc-txt');
-    let k=0,timer=null;
+    const tel=c.querySelector('.esc-tel'),pant=[...c.querySelectorAll('.esc-p')],nums=[...c.querySelectorAll('.esc-num button')],t=c.querySelector('.esc-txt');
+    let k=0,timer=null,encima=false;
     const ir=i=>{k=(i+P.length)%P.length;pant.forEach((x,j)=>{x.classList.toggle('on',j===k);});nums.forEach((x,j)=>x.setAttribute('aria-current',j===k));t.querySelector('b').textContent=P[k].n;t.querySelector('span').textContent=P[k].g;};
-    const auto=()=>{if(quieto)return;clearInterval(timer);timer=setInterval(()=>ir(k+1),3000);};
-    c.querySelector('.esc-tel').addEventListener('click',()=>{ir(k+1);auto();});
-    nums.forEach((b,i)=>b.addEventListener('click',()=>{ir(i);auto();}));
-    ir(0);
-    if(!quieto&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)auto();else{clearInterval(timer);timer=null;}})).observe(c);}
+    const parar=()=>{clearInterval(timer);timer=null;};
+    const andar=()=>{parar();if(!encima)timer=setInterval(()=>ir(k+1),3000);};
+    tel.addEventListener('click',()=>{ir(k+1);andar();});
+    nums.forEach((b,i)=>b.addEventListener('click',()=>{ir(i);andar();}));
+    tel.addEventListener('mouseenter',()=>{encima=true;parar();});
+    tel.addEventListener('mouseleave',()=>{encima=false;andar();});
+    ir(0);andar();
   });
 })();
-/* ---------- Sistemas: los 3 pasos se encienden en orden y quedan encendidos ---------- */
+/* ---------- Sistemas: los 3 pasos se encienden en orden (uno cada 1,2 s) y quedan encendidos ---------- */
 (function(){
   const sis=[...document.querySelectorAll('.sist')];if(!sis.length)return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
   document.documentElement.classList.add('sist-anim');
-  const io=new IntersectionObserver(es=>es.forEach(x=>{
-    if(!x.isIntersecting)return;io.unobserve(x.target);
-    [...x.target.querySelectorAll('ol li')].forEach((li,i)=>setTimeout(()=>li.classList.add('on'),300+i*1200));
-  }),{threshold:.35});
+  const prender=s=>[...s.querySelectorAll('ol li')].forEach((li,i)=>setTimeout(()=>li.classList.add('on'),300+i*1200));
+  if(!('IntersectionObserver' in window)){sis.forEach(prender);return;}
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);prender(x.target);}),{threshold:.2});
   sis.forEach(s=>io.observe(s));
 })();
+/* ---------- Trabajos: puntos del carrusel según la captura que se ve ---------- */
+document.querySelectorAll('.carr').forEach(c=>{
+  const ps=[...c.parentElement.querySelectorAll('.carr-p i')];
+  c.addEventListener('scroll',()=>{const i=Math.round(c.scrollLeft/c.clientWidth);ps.forEach((p,j)=>p.classList.toggle('on',j===i));},{passive:true});
+});
