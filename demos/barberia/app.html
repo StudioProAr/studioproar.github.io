@@ -22,7 +22,7 @@ input,select,textarea{background:var(--card);color:var(--ink);border:1px solid v
 .tabs button[aria-pressed=true]{background:var(--ac);color:var(--sobre);border-color:var(--ac);font-weight:700}
 .it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
 .it .h{font-weight:800;font-size:18px;min-width:56px}.it small{color:var(--soft)}.it .ac{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.tag{font-size:12px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);white-space:nowrap}.tag.confirmado{border-color:var(--ok);color:var(--ok)}.tag.pendiente_sena{border-color:var(--warn);color:var(--warn)}.tag.cancelado,.tag.falta,.tag.vencido{color:var(--ro);border-color:var(--ro)}
+.tag{font-size:12px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);white-space:nowrap}.tag.confirmado{border-color:var(--ok);color:var(--ok)}.tag.cancelado,.tag.falta{color:var(--ro);border-color:var(--ro)}
 .it.apagado{opacity:.6}.vacio{color:var(--soft);padding:12px 0}
 .fila{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
 .caja{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.caja label{display:block;margin:10px 0 4px;font-weight:600}
@@ -62,30 +62,28 @@ a{color:var(--ac)}
   var DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   var fTxt = function (f) { var d = new Date(f + 'T12:00:00'); return DIAS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1); };
   var pesos = function (n) { return '$' + Number(n || 0).toLocaleString('es-AR'); };
-  var EST = { confirmado: 'confirmado', pendiente_sena: 'pendiente de seña', cancelado: 'cancelado', falta: 'falta', vencido: 'seña vencida', atendido: 'atendido' };
-  var T = {}, CL = {}, CFG = {}, HIS = {}, vista = 'turnos', proSel = '', buscar = '', fichaSel = null, servWeb = null;
+  var EST = { confirmado: 'confirmado', cancelado: 'cancelado', falta: 'falta', atendido: 'atendido' };
+  var T = {}, CL = {}, HIS = {}, vista = 'turnos', proSel = '', buscar = '', fichaSel = null;
   document.title = NEG[s].n + ' · la app de tu negocio';
   $('tit').textContent = NEG[s].n;
   $('sitio').innerHTML = Object.keys(NEG).map(function (k) { return '<option value="' + k + '"' + (k === s ? ' selected' : '') + '>' + NEG[k].n + '</option>'; }).join('');
   $('sitio').onchange = function () { var p = new URLSearchParams(location.search); p.set('s', this.value); location.search = p.toString(); };
   if ('serviceWorker' in navigator && !MUESTRA) navigator.serviceWorker.register('app-sw.js', { scope: './app' }).catch(function () {});
-  var estadoReal = function (t) { return t.estado === 'pendiente_sena' && t.vence && t.vence < Date.now() ? 'vencido' : t.estado; };
-  var servicios = function () { return servWeb && servWeb.length ? servWeb : NEG[s].serv; };
+  var estadoReal = function (t) { return EST[t.estado] ? t.estado : 'confirmado'; };
 
   /* ---------- Datos de ejemplo (muestra=1) ---------- */
   function ejemplo() {
     var hoy = new Date(), man = new Date(); man.setDate(man.getDate() + 1);
     var sv = NEG[s].serv, pk = Object.keys(NEG[s].pros), mk = function (id, d, ini, nom, cel, i, est, extra) { var t = { fecha: iso(d), ini: ini, min: 30, ag: PLAN === 'pro' ? pk[i % pk.length] : 'local', servicio: sv[i % sv.length], precio: '15000', nombre: nom, cel: cel, email: nom.toLowerCase().split(' ')[0] + '@ejemplo.com', estado: est, creado: Date.now() - 864e5, fichado: true }; if (PLAN === 'pro') t.pro = NEG[s].pros[t.ag]; Object.keys(extra || {}).forEach(function (k) { t[k] = extra[k]; }); T[id] = t; };
-    mk('e1', hoy, 600, 'Martín Gómez', '1155550001', 0, 'confirmado'); mk('e2', hoy, 690, 'Lucía Pérez', '1155550002', 2, 'confirmado'); mk('e3', hoy, 900, 'Nico Ruiz', '1155550003', 1, 'pendiente_sena', { vence: Date.now() + 5400e3, sena: 5000 });
+    mk('e1', hoy, 600, 'Martín Gómez', '1155550001', 0, 'confirmado'); mk('e2', hoy, 690, 'Lucía Pérez', '1155550002', 2, 'confirmado'); mk('e3', hoy, 900, 'Nico Ruiz', '1155550003', 1, 'confirmado');
     mk('e4', man, 630, 'Sofía Díaz', '1155550004', 3, 'confirmado'); mk('e5', man, 720, 'Martín Gómez', '1155550001', 0, 'confirmado'); mk('e6', man, 960, 'Juan Torres', '1155550005', 4, 'cancelado');
     var f = {}; Object.keys(T).forEach(function (id) { var t = T[id], c = f[t.cel] = f[t.cel] || { nombre: t.nombre, cel: t.cel, email: t.email, turnos: 0, faltas: 0, ultimo: '', notas: '' }; c.turnos++; if (t.fecha > c.ultimo) c.ultimo = t.fecha; });
     f['1155550001'].notas = 'Prefiere máquina al 2 a los costados.'; CL = f;
-    CFG = { sena: { on: false, alias: 'navaja.norte.mp', monto: 5000, horas: 2, todos: true } };
   }
 
   /* ---------- Escritura (real o muestra) ---------- */
   function guardar(up) { if (MUESTRA) { Object.keys(up).forEach(function (p) { aplicarLocal(p, up[p]); }); pinta(); return Promise.resolve(); } return db.ref().update(up); }
-  function aplicarLocal(p, v) { var k = p.replace(base + '/', '').split('/'), raiz = { turnos: T, clientes: CL, config: CFG, historial: HIS }[k[0]]; if (!raiz) return; var o = raiz; for (var i = 1; i < k.length - 1; i++) o = o[k[i]] = o[k[i]] || {}; if (k.length === 1) return; if (v && v['.sv']) v = Date.now(); o[k[k.length - 1]] = v; }
+  function aplicarLocal(p, v) { var k = p.replace(base + '/', '').split('/'), raiz = { turnos: T, clientes: CL, historial: HIS }[k[0]]; if (!raiz) return; var o = raiz; for (var i = 1; i < k.length - 1; i++) o = o[k[i]] = o[k[i]] || {}; if (k.length === 1) return; if (v && v['.sv']) v = Date.now(); o[k[k.length - 1]] = v; }
   var TS = function () { return MUESTRA ? Date.now() : firebase.database.ServerValue.TIMESTAMP; };
   var hid = function () { return MUESTRA ? 'h' + Date.now() + Math.random().toString(36).slice(2, 6) : db.ref().push().key; };
   function nota(up, id, que) { up[base + '/historial/' + id + '/' + hid()] = { t: TS(), quien: yo, que: que }; }
@@ -105,27 +103,23 @@ a{color:var(--ac)}
 
   /* ---------- Vistas ---------- */
   function cab() {
-    var h = '<div class="tabs" role="tablist">' + [['turnos', 'Turnos'], ['clientes', 'Clientes'], ['sena', 'Seña']].map(function (x) { return '<button data-vista="' + x[0] + '" aria-pressed="' + (vista === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    var h = '<div class="tabs" role="tablist">' + [['turnos', 'Turnos'], ['clientes', 'Clientes']].map(function (x) { return '<button data-vista="' + x[0] + '" aria-pressed="' + (vista === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (vista === 'turnos' && PLAN === 'pro') h += '<div class="tabs">' + [['', 'Todos']].concat(Object.keys(NEG[s].pros).map(function (k) { return [k, NEG[s].pros[k]]; })).map(function (x) { return '<button data-pro="' + x[0] + '" aria-pressed="' + (proSel === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
     return h;
   }
   function itemTurno(id, t) {
     var e = estadoReal(t), dia = t.fecha === iso(new Date()) ? 'hoy' : t.fecha === iso(new Date(Date.now() + 864e5)) ? 'mañana' : 'el ' + fTxt(t.fecha);
-    var msj = e === 'pendiente_sena' ? 'Hola ' + t.nombre + '! Te escribo de ' + NEG[s].n + ' por tu turno de ' + dia + ' a las ' + hh(t.ini) + ' h (' + t.servicio + '). Para confirmarlo falta la seña' + (t.sena ? ' de ' + pesos(t.sena) : '') + (CFG.sena && CFG.sena.alias ? ' al alias ' + CFG.sena.alias : '') + '.' :
-      'Hola ' + t.nombre + '! Te recordamos tu turno en ' + NEG[s].n + ' ' + dia + ' a las ' + hh(t.ini) + ' h (' + t.servicio + '). ¡Te esperamos!';
+    var msj = 'Hola ' + t.nombre + '! Te escribimos de ' + NEG[s].n + ' por tu turno de ' + dia + ' a las ' + hh(t.ini) + ' h (' + t.servicio + '). ¡Te esperamos!';
     var ac = '<a class="sec wa" target="_blank" rel="noopener" href="https://wa.me/549' + esc(t.cel) + '?text=' + encodeURIComponent(msj) + '">WhatsApp</a>';
-    if (e === 'pendiente_sena') ac += '<button class="sec ok" data-acc="sena" data-id="' + id + '">Seña recibida</button>';
-    if (e === 'confirmado' || e === 'pendiente_sena') ac += '<button class="sec ro" data-acc="falta" data-id="' + id + '">Faltó</button><button class="sec ro" data-acc="cancelar" data-id="' + id + '">Cancelar</button>';
-    return '<div class="it' + (e === 'cancelado' || e === 'vencido' || e === 'falta' ? ' apagado' : '') + '"><div class="h">' + hh(t.ini) + '</div><div><b>' + esc(t.nombre) + '</b> <span class="tag ' + e + '">' + EST[e] + '</span><br><small>' + esc(t.servicio) + (t.pro ? ' · con ' + esc(t.pro) : '') + ' · ' + esc(t.cel) + (e === 'pendiente_sena' && t.vence ? ' · seña hasta las ' + hh(new Date(t.vence).getHours() * 60 + new Date(t.vence).getMinutes()) + ' h' : '') + '</small></div><div class="ac">' + ac + '</div></div>';
+    if (e === 'confirmado') ac += '<button class="sec ro" data-acc="falta" data-id="' + id + '">Faltó</button><button class="sec ro" data-acc="cancelar" data-id="' + id + '">Cancelar</button>';
+    return '<div class="it' + (e === 'cancelado' || e === 'falta' ? ' apagado' : '') + '"><div class="h">' + hh(t.ini) + '</div><div><b>' + esc(t.nombre) + '</b> <span class="tag ' + e + '">' + EST[e] + '</span><br><small>' + esc(t.servicio) + (t.pro ? ' · con ' + esc(t.pro) : '') + ' · ' + esc(t.cel) + '</small></div><div class="ac">' + ac + '</div></div>';
   }
   function turnosV() {
     var hoy = iso(new Date()), man = iso(new Date(Date.now() + 864e5)), ids = Object.keys(T).filter(function (id) { return !proSel || T[id].ag === proSel; });
     var del = function (f) { return ids.filter(function (id) { return T[id].fecha === f; }).sort(function (a, b) { return T[a].ini - T[b].ini; }); };
     var lista = function (l) { return l.length ? l.map(function (id) { return itemTurno(id, T[id]); }).join('') : '<p class="vacio">No hay turnos.</p>'; };
-    var pend = ids.filter(function (id) { return estadoReal(T[id]) === 'pendiente_sena' && T[id].fecha > man; }).sort(function (a, b) { return (T[a].fecha + T[a].ini) < (T[b].fecha + T[b].ini) ? -1 : 1; });
     var prox = ids.filter(function (id) { return T[id].fecha > man && estadoReal(T[id]) === 'confirmado'; }).length;
     return '<h2>Hoy · ' + fTxt(hoy) + '</h2>' + lista(del(hoy)) + '<h2>Mañana · ' + fTxt(man) + '</h2>' + lista(del(man)) +
-      (pend.length ? '<h2>Pendientes de seña (otros días)</h2>' + pend.map(function (id) { return '<small>' + fTxt(T[id].fecha) + '</small>' + itemTurno(id, T[id]); }).join('') : '') +
       '<p class="vacio">Más adelante: ' + prox + ' turno' + (prox === 1 ? '' : 's') + ' confirmado' + (prox === 1 ? '' : 's') + '.' + (PLAN === 'pro' && !MUESTRA ? ' <a href="../mi-negocio/?s=' + s + '&plan=pro&viejo=1">Editar web y resumen del mes →</a>' : '') + '</p>';
   }
   function clientesV() {
@@ -140,26 +134,16 @@ a{color:var(--ac)}
     return '<input id="buscar" type="search" placeholder="Buscar por nombre o teléfono" value="' + esc(buscar) + '" aria-label="Buscar cliente"><h2>' + l.length + ' cliente' + (l.length === 1 ? '' : 's') + '</h2>' +
       (l.length ? l.slice(0, 100).map(function (c) { return '<div class="it" data-ficha="' + esc(c.cel) + '" style="cursor:pointer"><div class="h" style="font-size:15px">' + (c.turnos || 0) + ' <small>turnos</small></div><div><b>' + esc(c.nombre) + '</b>' + (c.faltas ? ' <span class="tag falta">' + c.faltas + ' falta' + (c.faltas > 1 ? 's' : '') + '</span>' : '') + '<br><small>' + esc(c.cel) + (c.ultimo ? ' · último: ' + fTxt(c.ultimo) : '') + '</small></div></div>'; }).join('') : '<p class="vacio">Todavía no hay fichas. Se arman solas con cada turno.</p>');
   }
-  function senaV() {
-    var x = CFG.sena || {}, on = !!x.on, sel = x.serv ? Object.keys(x.serv).map(function (k) { return x.serv[k]; }) : [], todos = x.todos !== false;
-    return '<div class="caja"><label class="sw"><input type="checkbox" id="s-on"' + (on ? ' checked' : '') + '> Pedir seña para reservar</label><p class="vacio" style="padding:4px 0">Apagada: los turnos se confirman al instante. Prendida: el turno queda pendiente hasta que marques "Seña recibida"; si no llega en el plazo, el horario se libera solo.</p>' +
-      '<label for="s-alias">Alias para transferir</label><input id="s-alias" maxlength="40" value="' + esc(x.alias || '') + '" placeholder="ej. mi.negocio.mp">' +
-      '<label for="s-monto">Monto fijo</label><input id="s-monto" inputmode="numeric" maxlength="8" value="' + esc(x.monto || '') + '" placeholder="ej. 5000">' +
-      '<label for="s-horas">Plazo para mandar la seña (horas)</label><input id="s-horas" inputmode="numeric" maxlength="2" value="' + esc(x.horas || 2) + '">' +
-      '<label>¿A qué servicios aplica?</label><label class="chk"><input type="radio" name="s-ap" value="todos"' + (todos ? ' checked' : '') + '> Todos</label><label class="chk"><input type="radio" name="s-ap" value="algunos"' + (todos ? '' : ' checked') + '> Algunos</label>' +
-      '<div id="s-lista"' + (todos ? ' hidden' : '') + '>' + servicios().map(function (n, i) { return '<label class="chk"><input type="checkbox" class="s-sv" value="' + i + '"' + (sel.indexOf(n) >= 0 ? ' checked' : '') + '> ' + esc(n) + '</label>'; }).join('') + '</div>' +
-      '<p><button class="btn" id="s-guardar">Guardar</button> <span id="s-msg"></span></p><p class="vacio" style="padding:0">Si el turno es para dentro de menos horas que el plazo, se confirma sin seña.</p></div>';
-  }
   function pinta() {
     var foco = document.activeElement && document.activeElement.id, pos = foco === 'buscar' ? $('buscar').selectionStart : null;
-    if (vista !== 'sena' || !$('s-on')) app.innerHTML = cab() + (vista === 'turnos' ? turnosV() : vista === 'clientes' ? clientesV() : senaV());
+    app.innerHTML = cab() + (vista === 'turnos' ? turnosV() : clientesV());
     if (foco === 'buscar' && $('buscar')) { $('buscar').focus(); $('buscar').setSelectionRange(pos, pos); }
   }
 
   /* ---------- Acciones ---------- */
   app.addEventListener('click', function (e) {
     var b = e.target.closest('button,[data-ficha]'); if (!b) return;
-    if (b.dataset.vista) { vista = b.dataset.vista; fichaSel = null; app.innerHTML = ''; pinta(); return; }
+    if (b.dataset.vista) { vista = b.dataset.vista; fichaSel = null; pinta(); return; }
     if (b.dataset.pro != null) { proSel = b.dataset.pro; pinta(); return; }
     if (b.dataset.ficha) { fichaSel = b.dataset.ficha; pinta(); return; }
     if (b.dataset.volver) { fichaSel = null; pinta(); return; }
@@ -167,42 +151,26 @@ a{color:var(--ac)}
       var cel = b.dataset.nota, v = $('nota').value.slice(0, 500), up = {}; up[base + '/clientes/' + cel + '/notas'] = v;
       guardar(up).then(function () { if (MUESTRA) CL[cel].notas = v; var m = $('nmsg'); if (m) m.textContent = '✓ Guardada'; }, function () { alert('No se pudo guardar la nota.'); }); return;
     }
-    if (b.id === 's-guardar') return guardarSena(b);
     var id = b.dataset.id, t = T[id], acc = b.dataset.acc; if (!t || !acc) return;
-    var txt = { sena: '¿Confirmás que recibiste la seña de ' + t.nombre + '? El turno pasa a confirmado.', falta: '¿Marcar que ' + t.nombre + ' faltó al turno de las ' + hh(t.ini) + ' h?', cancelar: '¿Cancelar el turno de ' + t.nombre + ' (' + fTxt(t.fecha) + ' ' + hh(t.ini) + ' h)? El horario queda libre.' }[acc];
+    var txt = { falta: '¿Marcar que ' + t.nombre + ' faltó al turno de las ' + hh(t.ini) + ' h?', cancelar: '¿Cancelar el turno de ' + t.nombre + ' (' + fTxt(t.fecha) + ' ' + hh(t.ini) + ' h)? El horario queda libre.' }[acc];
     if (!confirm(txt)) return;
     b.disabled = true;
-    var up = {}, nuevo = { sena: 'confirmado', falta: 'falta', cancelar: 'cancelado' }[acc];
+    var up = {}, nuevo = { falta: 'falta', cancelar: 'cancelado' }[acc];
     var hacer = function (slots) {
       up[base + '/turnos/' + id + '/estado'] = nuevo;
-      nota(up, id, { sena: 'Seña recibida: confirmado', falta: 'Marcó falta', cancelar: 'Canceló el dueño' }[acc]);
-      if (acc === 'sena') { slots.forEach(function (m) { up[base + '/ocupados/' + t.ag + '/' + t.fecha + '/' + m + '/v'] = 0; }); }
+      nota(up, id, { falta: 'Marcó falta', cancelar: 'Canceló el dueño' }[acc]);
       if (acc === 'cancelar') slots.forEach(function (m) { up[base + '/ocupados/' + t.ag + '/' + t.fecha + '/' + m] = null; });
       if (acc === 'falta' && CL[t.cel]) up[base + '/clientes/' + t.cel + '/faltas'] = (CL[t.cel].faltas || 0) + 1;
       return guardar(up);
     };
     var leer = MUESTRA ? Promise.resolve(null) : db.ref(base + '/ocupados/' + t.ag + '/' + t.fecha).once('value');
     leer.then(function (x) {
-      var mios = [], ajeno = false, need = Math.ceil(t.min / 30);
-      for (var j = 0; j < need; j++) { var m = t.ini + j * 30, v = x ? (x.val() || {})[m] : { id: id }; if (v && v.id === id) mios.push(m); else ajeno = true; }
-      if (acc === 'sena' && ajeno) { if (!confirm('Ojo: la seña venció y el horario ya lo tomó otra persona. ¿Confirmar igual el turno de ' + t.nombre + '? Vas a tener dos turnos a la misma hora.')) throw new Error('cancelado'); }
+      var mios = [], need = Math.ceil(t.min / 30);
+      for (var j = 0; j < need; j++) { var m = t.ini + j * 30, v = x ? (x.val() || {})[m] : { id: id }; if (v && v.id === id) mios.push(m); }
       return hacer(mios);
     }).then(function () { if (MUESTRA) pinta(); }, function (er) { b.disabled = false; if (er.message !== 'cancelado') alert('No se pudo guardar el cambio. Revisá la conexión.'); });
   });
   app.addEventListener('input', function (e) { if (e.target.id === 'buscar') { buscar = e.target.value; pinta(); } });
-  app.addEventListener('change', function (e) { if (e.target.name === 's-ap') $('s-lista').hidden = e.target.value === 'todos'; });
-  function guardarSena(b) {
-    var on = $('s-on').checked, alias = $('s-alias').value.trim().slice(0, 40), monto = +$('s-monto').value.replace(/\D/g, '') || 0, horas = Math.min(72, Math.max(1, +$('s-horas').value.replace(/\D/g, '') || 2)), todos = document.querySelector('[name=s-ap]:checked').value === 'todos';
-    var serv = [].filter.call(document.querySelectorAll('.s-sv'), function (x) { return x.checked; }).map(function (x) { return servicios()[+x.value]; });
-    var m = $('s-msg');
-    if (on && (!alias || !monto)) { m.textContent = 'Para prenderla poné alias y monto.'; return; }
-    if (on && !todos && !serv.length) { m.textContent = 'Elegí al menos un servicio.'; return; }
-    if (!confirm(on ? '¿Guardar? Desde ahora los turnos ' + (todos ? '' : 'de esos servicios ') + 'quedan pendientes hasta recibir la seña.' : '¿Guardar con la seña apagada? Los turnos se confirman al instante.')) return;
-    var up = {}; up[base + '/config/sena'] = { on: on, alias: alias, monto: monto, horas: horas, todos: todos, serv: todos ? null : serv };
-    b.disabled = true;
-    guardar(up).then(function () { if (MUESTRA) CFG.sena = up[base + '/config/sena']; b.disabled = false; m.textContent = '✓ Guardado'; }, function () { b.disabled = false; m.textContent = 'No se pudo guardar.'; });
-  }
-
   /* ---------- Arranque ---------- */
   if (MUESTRA) { $('banda').hidden = false; ejemplo(); pinta(); return; }
   firebase.initializeApp(window.FIREBASE_CONFIG); auth = firebase.auth(); db = firebase.database();
@@ -214,8 +182,6 @@ a{color:var(--ac)}
     var desde = iso(new Date(Date.now() - 60 * 864e5)), err = function () { app.innerHTML = '<p class="err">Esta cuenta no tiene acceso a la app de este negocio.</p>'; };
     db.ref(base + '/turnos').orderByChild('fecha').startAt(desde).on('value', function (x) { T = x.val() || {}; Object.keys(T).forEach(function (id) { fichar(id, T[id]); }); pinta(); }, err);
     db.ref(base + '/clientes').on('value', function (x) { CL = x.val() || {}; pinta(); }, function () {});
-    db.ref(base + '/config').on('value', function (x) { CFG = x.val() || {}; pinta(); }, function () {});
-    db.ref('r/' + s + '/web/serv').once('value').then(function (x) { var v = x.val(); if (v && v.length) { servWeb = v.map(function (r) { return r[0]; }); pinta(); } }, function () {});
   });
 })();
 </script>

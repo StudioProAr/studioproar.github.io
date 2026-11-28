@@ -1,6 +1,6 @@
 {
-  "name": "Panel de ejemplo · StudioProAr",
-  "short_name": "Mi panel",
+  "name": "App de ejemplo · StudioProAr",
+  "short_name": "Mi negocio",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

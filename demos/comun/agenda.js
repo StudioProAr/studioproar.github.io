@@ -4,7 +4,7 @@
      horario: {2:[9,19], ...}  (día de semana → [abre, cierra] en horas),
      servicios: [{cat, nombre, dur:'45 min', precio:'12000'}],
      panelReal, panelDemo   (links de "ver cómo le llega al negocio"),
-     pros: [{id:'navaja-lucho', nombre:'Lucho', rol:'Fades', dias:[2,3,4,5,6]}]   (opcional: Turnos Pro, un calendario por profesional)
+     pros: [{id:'navaja-lucho', nombre:'Lucho', rol:'Fades', dias:[2,3,4,5,6]}]   (opcional: plan Autogestionable, un calendario por profesional)
    })
    Los colores salen de variables CSS: --ag-fondo, --ag-tinta, --ag-acento, --ag-suave, --ag-borde. */
 (function () {

@@ -1,7 +1,7 @@
 /* Muestra de tienda de ropa: ?estilo=urbano|minimal|femenina&plan=1|2|3|5
    Plan 1: una sola página. Plan 2: tienda de varias páginas, consultas por WhatsApp.
-   Plan 3: + carrito, envío por zona, pedido armado por WhatsApp y copia en el panel, botón de arrepentimiento.
-   Plan 5: + favoritos, ofertas y "agotado" que el dueño edita desde su panel, seguimiento del pedido y cuotas. */
+   Plan 3: + carrito, envío por zona, pedido armado por WhatsApp y copia en la app del negocio, botón de arrepentimiento.
+   Plan 5: + favoritos, ofertas y "agotado" que el dueño edita desde la app de su negocio, seguimiento del pedido y cuotas. */
 (function () {
   var D = window.ROPA, NUM = '5491126339350', U = 'https://images.unsplash.com/photo-';
   var q = new URLSearchParams(location.search);
@@ -10,7 +10,7 @@
     femenina: { n: 'Isla Bonita', s: 'lasisleras', t: 'Femenina', lema: 'Ropa linda para todos los días', h1: 'Ropa linda, <em>todos los días</em>.', zona: 'Tigre · Envíos a todo el país' } };
   var est = EST[q.get('estilo')] ? q.get('estilo') : 'urbano', E = EST[est];
   var PL = [1, 2, 3, 5], plan = PL.indexOf(+q.get('plan')) >= 0 ? +q.get('plan') : 3;
-  var PN = { 1: 'Esencial', 2: 'Completa', 3: 'Catálogo y pedidos', 5: 'Autogestionable' };
+  var PN = { 1: 'Esencial', 2: 'Completa', 3: 'Turnos, reservas o pedidos', 5: 'Autogestionable' }, NV = function (n) { return n === 5 ? 4 : n; };
   var $ = function (i) { return document.getElementById(i); }, esc = function (x) { return String(x == null ? '' : x).replace(/[<>&"]/g, ''); };
   var pesos = function (n) { return '$' + Math.round(n).toLocaleString('es-AR'); };
   var foto = function (id, w) { return U + id + '?w=' + (w || 700) + '&q=72&auto=format&fit=crop'; };
@@ -20,7 +20,7 @@
   var CARRITO = plan >= 3, PAGINAS = plan >= 2, PRO = plan === 5;
   var ENVIOS = [['retiro', 'Retiro en el local', 0], ['norte', 'Moto en zona norte', 3500], ['caba', 'Moto a CABA', 4500], ['correo', 'Correo a todo el país', 7500]], GRATIS = 90000, TRANSF = 10;
 
-  /* Plan 5: el dueño edita precios, "agotado" y la promo desde su panel (en la muestra, en este navegador) */
+  /* Plan 5: el dueño edita precios, "agotado" y la promo desde la app de su negocio (en la muestra, en este navegador) */
   var ED = {}; try { ED = PRO ? JSON.parse(localStorage.getItem('spa_carta_' + E.s)) || {} : {}; } catch (e) {}
   var OFERTA = PRO ? { 'remera-oversize': 29500, 'cargo': 62000, 'campera-nylon': 85000 } : {};
   var NUEVO = PRO ? ['blazer', 'tapado', 'top-corto'] : [];
@@ -42,7 +42,7 @@
 
   /* ---------- Cabecera, selector y pie ---------- */
   $('selector').innerHTML = '<span>Estilo:</span>' + Object.keys(EST).map(function (k) { return '<a href="' + link('estilo', k) + '"' + (k === est ? ' aria-current="true"' : '') + '>' + EST[k].t + '</a>'; }).join('') +
-    '<span>Plan:</span>' + PL.map(function (n) { return '<a href="' + link('plan', n) + '"' + (n === plan ? ' aria-current="true"' : '') + '>' + n + ' · ' + PN[n] + '</a>'; }).join('');
+    '<span>Plan:</span>' + PL.map(function (n) { return '<a href="' + link('plan', n) + '"' + (n === plan ? ' aria-current="true"' : '') + '>' + NV(n) + ' · ' + PN[n] + '</a>'; }).join('');
   var promo = PRO ? (ED.promo != null ? ED.promo : '3 cuotas sin interés · 10% off por transferencia · envío gratis desde ' + pesos(GRATIS)) : (plan >= 3 ? '10% off pagando por transferencia · Envío gratis desde ' + pesos(GRATIS) : '');
   if (promo) { $('promo').hidden = false; $('promo').textContent = promo; }
   $('marca').textContent = E.n; $('marca').href = PAGINAS ? '#/' : '#';
@@ -227,7 +227,7 @@
     var mp = []; try { mp = JSON.parse(localStorage.getItem(K + '_pedidos')) || []; } catch (e) {}
     var paso = function (t) { var h = (Date.now() - t) / 36e5; return h < .05 ? 0 : h < 2 ? 1 : 2; };
     return '<div class="in txt"><h1 style="font-size:clamp(32px,4.4vw,48px)">Seguí tu pedido</h1><p>Poné el código que te dimos al comprar.</p><form class="form" id="seg" style="display:flex;gap:8px;align-items:end"><input id="s-cod" placeholder="Ej.: CA-12345" style="flex:1"><button class="btn" type="submit">Buscar</button></form><div id="s-res" style="margin-top:20px"></div>' +
-      (mp.length ? '<h2>Tus pedidos en este celular</h2>' + mp.map(function (x) { var st = paso(x.t); return '<div class="ci" style="grid-template-columns:1fr auto"><div><b>' + x.cod + '</b><small>' + new Date(x.t).toLocaleDateString('es-AR') + ' · ' + x.n + ' prendas · ' + x.env + '</small><small>' + ['📩 Recibido', '✅ Confirmado y pagado', '📦 En camino'][st] + '</small></div><b>' + pesos(x.tot) + '</b></div>'; }).join('') : '<p style="color:var(--su)">En esta muestra, el estado avanza solo con el tiempo. En la tienda real lo cambia el dueño desde su panel.</p>') + '</div>';
+      (mp.length ? '<h2>Tus pedidos en este celular</h2>' + mp.map(function (x) { var st = paso(x.t); return '<div class="ci" style="grid-template-columns:1fr auto"><div><b>' + x.cod + '</b><small>' + new Date(x.t).toLocaleDateString('es-AR') + ' · ' + x.n + ' prendas · ' + x.env + '</small><small>' + ['📩 Recibido', '✅ Confirmado y pagado', '📦 En camino'][st] + '</small></div><b>' + pesos(x.tot) + '</b></div>'; }).join('') : '<p style="color:var(--su)">En esta muestra, el estado avanza solo con el tiempo. En la tienda real lo cambia el dueño desde la app de su negocio.</p>') + '</div>';
   }
 
   /* ---------- Router ---------- */
@@ -300,12 +300,12 @@
   });
 
   /* ---------- Qué incluye cada plan ---------- */
-  var FILAS = [['Página de inicio con tus productos', 1, 1, 1, 1], ['Botón de WhatsApp y ubicación', 1, 1, 1, 1], ['Tienda con varias páginas (catálogo, producto, cómo comprar, contacto)', 0, 1, 1, 1], ['Catálogo con filtros y buscador', 0, 1, 1, 1], ['Ficha de producto: la foto cambia con el color, talles disponibles, guía de talles', 0, 1, 1, 1], ['Carrito, envío por zona y pedido armado por WhatsApp', 0, 0, 1, 1], ['Descuento por transferencia y envío gratis desde un monto', 0, 0, 1, 1], ['Botón de arrepentimiento (obligatorio para vender online)', 0, 0, 1, 1], ['Panel con los pedidos y estadísticas', 0, 0, 1, 1], ['Cargás y editás productos, precios, fotos y "agotado" vos mismo', 0, 0, 0, 1], ['Ofertas, "nuevo" y "últimas unidades"', 0, 0, 0, 1], ['Favoritos, seguimiento del pedido y cuotas', 0, 0, 0, 1], ['Resumen del mes: lo más vendido y cuánto vendiste', 0, 0, 0, 1]];
+  var FILAS = [['Página de inicio con tus productos', 1, 1, 1, 1], ['Botón de WhatsApp y ubicación', 1, 1, 1, 1], ['Tienda con varias páginas (catálogo, producto, cómo comprar, contacto)', 0, 1, 1, 1], ['Catálogo con filtros y buscador', 0, 1, 1, 1], ['Ficha de producto: la foto cambia con el color, talles disponibles, guía de talles', 0, 1, 1, 1], ['Carrito, envío por zona y pedido armado por WhatsApp', 0, 0, 1, 1], ['Descuento por transferencia y envío gratis desde un monto', 0, 0, 1, 1], ['Botón de arrepentimiento (obligatorio para vender online)', 0, 0, 1, 1], ['La app de tu negocio, con los pedidos y estadísticas', 0, 0, 1, 1], ['Cargás y editás productos, precios, fotos y "agotado" vos mismo', 0, 0, 0, 1], ['Ofertas, "nuevo" y "últimas unidades"', 0, 0, 0, 1], ['Favoritos, seguimiento del pedido y cuotas', 0, 0, 0, 1], ['Resumen del mes: lo más vendido y cuánto vendiste', 0, 0, 0, 1]];
   var col = { 1: 1, 2: 2, 3: 3, 5: 4 };
-  $('plan-pill').innerHTML = 'Plan ' + plan + ' · <b>' + PN[plan] + '</b> · ver qué incluye';
+  $('plan-pill').innerHTML = 'Plan ' + NV(plan) + ' · <b>' + PN[plan] + '</b> · ver qué incluye';
   $('plan-pill').onclick = function () {
-    dialogo('<h2>Qué incluye cada plan</h2><p style="color:var(--su);margin:0">Estás viendo el <b>Plan ' + plan + ' · ' + PN[plan] + '</b>. Tocá otro plan para ver cómo cambia la tienda.</p><table class="cmp"><tr><th></th>' + PL.map(function (n) { return '<th class="' + (n === plan ? 'on' : '') + '"><a href="' + link('plan', n) + '">' + n + '<br>' + PN[n] + '</a></th>'; }).join('') + '</tr>' + FILAS.map(function (f) { return '<tr><td>' + f[0] + '</td>' + PL.map(function (n) { var v = f[col[n]]; return '<td class="' + (n === plan ? 'on ' : '') + (v ? 'si' : 'no') + '">' + (v ? '✓' : '—') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' +
-      (plan >= 3 ? '<p style="margin-top:16px"><a class="btn" href="../mi-negocio/?s=' + E.s + '&muestra=1&plan=' + plan + '" target="_blank" rel="noopener">Ver el panel del dueño</a></p>' : ''));
+    dialogo('<h2>Qué incluye cada plan</h2><p style="color:var(--su);margin:0">Estás viendo el <b>Plan ' + NV(plan) + ' · ' + PN[plan] + '</b>. Tocá otro plan para ver cómo cambia la tienda.</p><table class="cmp"><tr><th></th>' + PL.map(function (n) { return '<th class="' + (n === plan ? 'on' : '') + '"><a href="' + link('plan', n) + '">' + NV(n) + '<br>' + PN[n] + '</a></th>'; }).join('') + '</tr>' + FILAS.map(function (f) { return '<tr><td>' + f[0] + '</td>' + PL.map(function (n) { var v = f[col[n]]; return '<td class="' + (n === plan ? 'on ' : '') + (v ? 'si' : 'no') + '">' + (v ? '✓' : '—') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' +
+      (plan >= 3 ? '<p style="margin-top:16px"><a class="btn" href="../mi-negocio/?s=' + E.s + '&muestra=1&plan=' + plan + '" target="_blank" rel="noopener">Ver la app del dueño</a></p>' : ''));
   };
   ruta();
 })();
