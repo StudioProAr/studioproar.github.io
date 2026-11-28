@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Panel de ejemplo · StudioProAr</title>
+<title>App de ejemplo · StudioProAr</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1452e6">
 <link rel="apple-touch-icon" href="icono-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mi panel">
+<meta name="apple-mobile-web-app-title" content="Mi negocio">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -55,8 +55,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;p
 </style>
 </head>
 <body>
-<div class="demo">Panel de ejemplo · datos inventados · nada de lo que toques se guarda · <a href="../../#trabajos">Volver a StudioProAr</a></div>
-<header><div><h1 id="nom">Panel</h1><small id="sub"></small></div><div class="hd-r"><button class="inst" id="inst" type="button" hidden>Instalar como app</button><span class="plan" id="plan"></span></div></header>
+<div class="demo">App de ejemplo · datos inventados · nada de lo que toques se guarda · <a href="../../#trabajos">Volver a StudioProAr</a></div>
+<header><div><h1 id="nom">La app de tu negocio</h1><small id="sub"></small></div><div class="hd-r"><button class="inst" id="inst" type="button" hidden>Instalar como app</button><span class="plan" id="plan"></span></div></header>
 <div class="ios" id="ios" hidden>En iPhone: tocá <b>Compartir</b> y después <b>Agregar a inicio</b>. Queda como una app con su ícono.</div>
 <nav id="tabs" role="tablist"></nav>
 <main id="main"></main>
@@ -78,28 +78,28 @@ const N={
   paginas:null},
  nautica:{nom:'Astillero Marea Alta',plan:'Plan 2 · Completa',tabs:['estadisticas'],base:26,
   paginas:[['Inicio',52],['Servicios',21],['Tarifas por eslora',15],['Trabajos',8],['Contacto',4]]},
- tienda:{nom:'Calle Norte',plan:'Plan 3 · Catálogo y pedidos',tabs:['estadisticas','pedidos'],base:64,tipo:'tienda',
+ tienda:{nom:'Calle Norte',plan:'Plan 3 · Turnos, reservas o pedidos',tabs:['estadisticas','pedidos'],base:64,tipo:'tienda',
   paginas:[['Catálogo',41],['Inicio',27],['Producto',22],['Carrito',7],['Contacto',3]],
   prods:[['Remera oversize Street · Negro · M',24500],['Buzo canguro con capucha · Gris · L',48500],['Jean recto · Azul · 40',52000],['Remera básica de algodón · Blanco · S',18500],['Campera rompevientos · Verde · M',69000],['Pack x2 remeras lisas · Negro · L',32000],['Top corto · Rosa · XS',16500]]},
- salon:{nom:'Salón Quebracho',plan:'Plan 4 · Turnos',tabs:['turnos','estadisticas'],base:31,
+ salon:{nom:'Salón Quebracho',plan:'Plan 3 · Turnos, reservas o pedidos',tabs:['turnos','estadisticas'],base:31,
   paginas:[['Inicio',48],['Servicios y precios',30],['Agenda de turnos',17],['Equipo',5]]},
- bodegon:{nom:'Bodegón Chapaleofú',plan:'Plan 5 · Autogestionable',tabs:['cocina','editar','estadisticas','resumen'],base:85,tipo:'bodegon',
+ bodegon:{nom:'Bodegón Chapaleofú',plan:'Plan 4 · Autogestionable',tabs:['cocina','editar','estadisticas','resumen'],base:85,tipo:'bodegon',
   paginas:[['Carta (QR en mesa)',63],['Inicio',22],['Menú del mediodía',10],['Contacto',5]],
   prods:[['Provoleta a la parrilla',11800,'Entradas'],['Empanadas de carne x3',9900,'Entradas'],['Bife de chorizo',26500,'Parrilla'],['Asado de tira',24800,'Parrilla'],['Vacío',23900,'Parrilla'],['Ñoquis con tuco',14500,'Pastas'],['Papas fritas',7500,'Guarniciones'],['Flan con dulce de leche',6900,'Postres'],['Gaseosa 500 ml',3500,'Bebidas']]},
  cafe:{nom:'Café Muelle',plan:'Plan 1 · Esencial',tabs:['estadisticas'],base:47,paginas:null},
- panaderia:{nom:'El Horno de Victoria',plan:'Plan 3 · Catálogo y pedidos',tabs:['pedidos','estadisticas'],base:58,tipo:'tienda',
+ panaderia:{nom:'El Horno de Victoria',plan:'Plan 3 · Turnos, reservas o pedidos',tabs:['pedidos','estadisticas'],base:58,tipo:'tienda',
   paginas:[['Encargá',49],['Inicio',31],['Cómo funciona',12],['Dónde estamos',8]],
   prods:[['Medialunas de manteca (docena)',9600],['Torta de cumpleaños 1,5 kg',38000],['Facturas surtidas (docena)',9000],['Pan de masa madre',6500],['Sándwiches de miga x12',11000],['Pastafrola',11500],['Chipá x12',7200]]},
- veterinaria:{nom:'Veterinaria Patitas del Delta',plan:'Plan 4 · Turnos',tabs:['turnos','estadisticas'],base:36,
+ veterinaria:{nom:'Veterinaria Patitas del Delta',plan:'Plan 3 · Turnos, reservas o pedidos',tabs:['turnos','estadisticas'],base:36,
   paginas:[['Inicio',40],['Sacá turno',34],['Servicios',19],['Dónde estamos',7]],
   tur:{hor:{1:[9,20],2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[9,13]},f:[5,13,7,2,3],key:'vet_turnos',link:'../veterinaria/#turnos',txt:'agenda de la veterinaria',
    largo:{1:['Vacunación','Consulta clínica','Consulta felina'],2:['Baño y corte de uñas','Consulta clínica','Control de cachorro'],3:['Peluquería canina','Peluquería canina','Baño y corte de uñas']},
    nombres:['Rocco (Lucía)','Luna (Martín)','Simba (Sofía)','Toby (Joaquín)','Mora (Valentina)','Milo (Tomás)','Kira (Camila)','Coco (Mateo)']}},
- cerveceria:{nom:'Cervecería Remanso',plan:'Plan 5 · Autogestionable',tabs:['editar','estadisticas','resumen'],base:72,tipo:'cerve',
+ cerveceria:{nom:'Cervecería Remanso',plan:'Plan 4 · Autogestionable',tabs:['editar','estadisticas','resumen'],base:72,tipo:'cerve',
   paginas:[['Canillas de hoy',44],['Inicio',29],['Agenda',15],['Comida',12]],
   prods:[['Golden Ale (pinta)',5200,'Canilla 1'],['IPA del Delta (pinta)',6300,'Canilla 2'],['Honey (pinta)',5600,'Canilla 3'],['Irish Red (pinta)',5600,'Canilla 4'],['Stout (pinta)',5900,'Canilla 5'],['APA (pinta)',5800,'Canilla 6'],['Hamburguesa Remanso',13900,'Cocina']]},
- reina:{nom:'Reina Dabi · panel de ejemplo',plan:'Plan 5 · Autogestionable',tabs:['pedidos','editar','estadisticas','resumen'],base:42,tipo:'emprende',
-  sub:'Panel de ejemplo con el modelo de Reina Dabi. Nombres, pedidos y números inventados.',
+ reina:{nom:'Reina Dabi · app de ejemplo',plan:'Plan 4 · Autogestionable',tabs:['pedidos','editar','estadisticas','resumen'],base:42,tipo:'emprende',
+  sub:'App de ejemplo con el modelo de Reina Dabi. Nombres, pedidos y números inventados.',
   paginas:[['Inicio',46],['Armá tu ramo',31],['Galería',18],['Cómo comprar',5]],
   prods:[['Ramo 12 rosas rojas',38000],['Ramo 6 rosas rosa',22000],['Ramo 24 rosas con mariposas',69000],['Ramo azul con bombones',45000],['Rosa individual con caja',9500],['Ramo lila con corona',52000]]}
 };
@@ -109,7 +109,7 @@ const neg=N[qn]||N.ferreteria;
 semilla=(qn||'x').length*137+11;
 $('nom').textContent=neg.nom;$('plan').textContent=neg.plan;
 $('sub').textContent=neg.sub||'Lo que ve el dueño del negocio. Datos de ejemplo.';
-document.title='Panel · '+neg.nom+' · ejemplo';
+document.title='App · '+neg.nom+' · ejemplo';
 
 /* ---------- estadísticas ---------- */
 const hoy=new Date();hoy.setHours(0,0,0,0);

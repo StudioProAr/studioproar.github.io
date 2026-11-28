@@ -82,7 +82,7 @@ dialog.zoom{border:0;padding:0;background:transparent;max-width:92vw}dialog.zoom
   <div class="caja" id="agenda-caja"><p class="eyebrow">Turnos online</p><h2>Elegí tu turno</h2><div id="agenda"></div></div>
   <div id="turnos-info">
     <h3>Cómo funciona</h3>
-    <p>Elegís servicio, día y horario libre, y listo: el turno queda confirmado a tu nombre. Te lo guardás en WhatsApp, como imagen o en el calendario, y si querés te avisamos el día anterior.</p>
+    <p>Elegís servicio, día y horario libre, y listo: el turno queda confirmado a tu nombre. Te lo guardás en el calendario, como imagen o por WhatsApp.</p>
     <p>¿No podés venir? Cancelalo desde el link de tu turno y el horario queda libre para otra persona.</p>
     <p id="reglas"></p>
   </div>
@@ -110,8 +110,10 @@ dialog.zoom{border:0;padding:0;background:transparent;max-width:92vw}dialog.zoom
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script>/* Plan 3 (Turnos y Turnos Pro de la barbería): siempre con la base real y aviso push con la clave de este Worker */
-(function(){var q=new URLSearchParams(location.search),r=q.get('rubro'),p=q.get('plan')||'turnos';if((!r||r==='barberia')&&(p==='turnos'||p==='pro')){window.SPA_SIEMPRE_REAL=true;window.T3=true;window.AVISOS={vapid:'BNELkarkCzER8iK-hyAMTZlTIq2D_-NPjvoD2v07fRNvYr5ogI4vT5ec29HAAeBdOk39PtZoEa2HySjQ-bU2rTQ',icono:'icono-192.png'};}})();</script>
+<script>/* Planes: 1 Esencial · 2 Completa · 3 Turnos · 4 Autogestionable (links viejos: plan=pro sigue andando).
+   En Turnos y Autogestionable de la barbería la agenda usa siempre la base real. */
+(function(){var q=new URLSearchParams(location.search),M={'1':'esencial','2':'completa','3':'turnos','4':'pro','autogestionable':'pro'},v=q.get('plan');if(v&&M[v]){q.set('plan',M[v]);history.replaceState(null,'','?'+q.toString()+location.hash);}
+var r=q.get('rubro'),p=q.get('plan')||'turnos';if((!r||r==='barberia')&&(p==='turnos'||p==='pro')){window.SPA_SIEMPRE_REAL=true;window.T3=true;}})();</script>
 <script src="../comun/fb-demos.js"></script>
 <script src="../comun/qr.js"></script>
 <script src="../comun/reservas.js"></script>
@@ -139,7 +141,7 @@ dialog.zoom{border:0;padding:0;background:transparent;max-width:92vw}dialog.zoom
       hor:{2:[9,19],3:[9,19],4:[9,20],5:[9,20],6:[9,17]},
       serv:[['Corte','50 min',18000],['Brushing','40 min',12000],['Color raíz','1 h 30',32000],['Mechas o balayage','3 h',65000],['Nutrición profunda','45 min',20000],['Peinado de evento','1 h',25000]],
       eq:[['C','Caro','Colorista'],['V','Vale','Corte y peinado'],['S','Sofi','Tratamientos']],
-      reglas:'Para color y balayage pedimos seña por transferencia, que se descuenta del total. Avisando con 24 h la seña se traslada.',
+      reglas:'Para cambios grandes de color te hacemos una consulta previa sin cargo. Si no podés venir, cancelá desde el link así le das el lugar a otra clienta.',
       faq:[['¿Necesito consulta antes del color?','Para cambios grandes sí: es sin cargo y en 20 minutos.'],['¿Qué productos usan?','Línea profesional sin amoníaco para color y tratamientos.'],['¿Cuánto dura un balayage?','Entre 2 h 30 y 3 h según el largo.']]}
   };
   var PROS={urbano:[['lucho','Lucho','Fades y diseños',[2,3,4,5,6]],['maxi','Maxi','Barba y navaja',[2,3,4,5]],['tomi','Tomi','Cortes clásicos',[3,4,5,6]]],clasico:[['ramon','Don Ramón','Fundador',[1,2,3,4,5]],['gabriel','Gabriel','Navaja y afeitado',[1,2,3,4,5,6]]],mujer:[['caro','Caro','Colorista',[2,3,4,5,6]],['vale','Vale','Corte y peinado',[2,3,4,5,6]],['sofi','Sofi','Tratamientos',[4,5,6]]]};
@@ -150,9 +152,9 @@ dialog.zoom{border:0;padding:0;background:transparent;max-width:92vw}dialog.zoom
   var DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],pesos=function(n){return '$'+Number(n).toLocaleString('es-AR');},esc=function(x){return String(x==null?'':x).replace(/[<>&"]/g,'');};
   document.body.className=est+' r-'+rub;if(RD.ac&&RD.ac[est])document.body.style.setProperty('--ac',RD.ac[est]);if(RD.txt){$('eq-tit').textContent=RD.txt.eq;$('gal-tit').textContent=RD.txt.gal;}document.title=e.titulo+' · Muestra StudioProAr';
   var link=function(k,v){var p=new URLSearchParams(location.search);p.set(k,v);return '?'+p.toString();};
-  $('selector').innerHTML='<span>Estilo:</span>'+(RD.est||[['urbano','Barbería urbana'],['clasico','Barbería clásica'],['mujer','Salón de mujer']]).map(function(x){return '<a href="'+link('estilo',x[0])+'"'+(x[0]===est?' aria-current="true"':'')+'>'+x[1]+'</a>';}).join('')+'<span>Plan:</span>'+[['esencial','Esencial'],['completa','Completa'],['turnos','Turnos'],['pro','Turnos Pro']].map(function(x){return '<a href="'+link('plan',x[0])+'"'+(x[0]===plan?' aria-current="true"':'')+'>'+x[1]+'</a>';}).join('');
+  $('selector').innerHTML='<span>Estilo:</span>'+(RD.est||[['urbano','Barbería urbana'],['clasico','Barbería clásica'],['mujer','Salón de mujer']]).map(function(x){return '<a href="'+link('estilo',x[0])+'"'+(x[0]===est?' aria-current="true"':'')+'>'+x[1]+'</a>';}).join('')+'<span>Plan:</span>'+[['esencial','Esencial'],['completa','Completa'],['turnos','Turnos'],['pro','Autogestionable']].map(function(x){return '<a href="'+link('plan',x[0])+'"'+(x[0]===plan?' aria-current="true"':'')+'>'+x[1]+'</a>';}).join('');
   var waTxt='Hola '+e.nombre+'! Vi su web y quiero ',wa='https://wa.me/'+NUM+'?text='+encodeURIComponent(waTxt+'consultar: ');
-  /* Turnos Pro: el dueño edita servicios, precios, horarios, promo y vacaciones desde la app de su negocio */
+  /* Autogestionable: el dueño edita servicios, precios, horarios, promo y vacaciones desde la app de su negocio */
   function cargarWeb(cb){
     if(plan!=='pro')return cb({});
     var C=window.FIREBASE_CONFIG;
@@ -189,7 +191,7 @@ dialog.zoom{border:0;padding:0;background:transparent;max-width:92vw}dialog.zoom
       var agOpc={sitio:e.sitio,negocio:e.nombre,lugar:e.dir,num:NUM,horario:e.hor,paso:30,pros:plan==='pro'?pros:null,servicios:e.serv.map(function(s){return {nombre:s[0],dur:s[1],precio:s[2]};})};
       if(window.T3)Turnos3.montar($('agenda'),agOpc);else Agenda.montar($('agenda'),agOpc);
       if(plan==='pro'){
-        $('turnos-info').insertAdjacentHTML('afterbegin','<h3>Turnos Pro</h3><p>Elegís con quién atenderte (o el primero libre). Cada profesional tiene su propia agenda y el dueño ve todo en la app de su negocio, con la ficha de cada cliente.</p>');
+        $('turnos-info').insertAdjacentHTML('afterbegin','<h3>Plan Autogestionable</h3><p>Elegís con quién atenderte (o el primero libre). Cada profesional tiene su propia agenda y el dueño ve todo en la app de su negocio, con la ficha de cada cliente.</p>');
         $('eq').onclick=function(ev){var a=ev.target.closest('[data-pro]');if(!a)return;if(window.T3){Turnos3.elegirPro(a.dataset.pro-1);return;}var b=document.querySelector('.ag-pros [data-p="'+(a.dataset.pro-1)+'"]');if(b)b.click();};
       }
     }

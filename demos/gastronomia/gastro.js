@@ -14,16 +14,19 @@
   var link = function (k, v) { var p = new URLSearchParams(location.search); p.set(k, v); if (k !== 'mesa') p.delete('mesa'); return '?' + p.toString(); };
   var real = !!(window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey);
   document.body.className = est; document.title = e.titulo + ' · Muestra StudioProAr';
-  var PLANES = PL.map(function (n) { return [String(n), RR ? ({ 1: 'Esencial', 2: 'Completa' })[n] || RR.planes[n] : ['', 'Esencial', 'Completa', 'Pedidos', 'Reservas', 'Salón Pro'][n]]; });
-  var TXT = { 1: 'Plan Esencial: carta simple, horarios, ubicación, WhatsApp y links a las apps de delivery.', 2: 'Plan Completa: carta con fotos y categorías, galería, eventos y preguntas frecuentes.', 3: 'Plan Pedidos: el cliente arma el pedido en la web y llega armado al WhatsApp del local. Retiro o envío por zona.', 4: 'Plan Reservas: reserva de mesa con cupo por horario, confirmación, recordatorio y cancelación.', 5: 'Plan Salón Pro: todo lo anterior + pedido desde la mesa con QR directo a la cocina, carta editable y resumen del mes.' };
+  /* Planes visibles: 1 Esencial · 2 Completa · 3 Turnos, reservas o pedidos · 4 Autogestionable (internamente 1, 2, 3 o 4, y 5) */
+  var NUMV = { 1: 1, 2: 2, 3: 3, 4: 3, 5: 4 }, NOMV = { 1: 'Esencial', 2: 'Completa', 3: 'Turnos, reservas o pedidos', 4: 'Autogestionable' };
+  var PLANES = PL.map(function (n) { return [String(n), NOMV[NUMV[n]]]; });
+  var VIS = [1, 2, PL.indexOf(4) >= 0 ? 4 : 3, 5].filter(function (n) { return PL.indexOf(n) >= 0; });
+  var TXT = { 1: 'Plan 1 · Esencial: carta simple, horarios, ubicación, WhatsApp y links a las apps de delivery.', 2: 'Plan 2 · Completa: carta con fotos y categorías, galería, eventos y preguntas frecuentes.', 3: 'Plan 3 · Turnos, reservas o pedidos: el cliente arma el pedido en la web y llega armado al WhatsApp del local. Retiro o envío por zona.', 4: 'Plan 3 · Turnos, reservas o pedidos: pedidos por la web y reserva de mesa con cupo por horario, confirmada al instante y con cancelación.', 5: 'Plan 4 · Autogestionable: todo lo anterior + pedido desde la mesa con QR directo a la cocina, carta editable desde la app de tu negocio y resumen del mes.' };
   $('selector').innerHTML = '<span>Estilo:</span>' + ((RR && RR.est) || [['parrilla', 'Parrilla y bodegón'], ['cafe', 'Café y brunch'], ['urbano', 'Cervecería y burgers']]).map(function (x) { return '<a href="' + link('estilo', x[0]) + '"' + (x[0] === est ? ' aria-current="true"' : '') + '>' + x[1] + '</a>'; }).join('') +
-    '<span>Plan:</span>' + PLANES.map(function (x) { return '<a href="' + link('plan', x[0]) + '"' + (+x[0] === plan ? ' aria-current="true"' : '') + '>' + x[0] + ' · ' + x[1] + '</a>'; }).join('');
-  if (RR) { var nm = PLANES.filter(function (x) { return +x[0] === plan; })[0][1]; TXT = { 1: 'Plan Esencial: una página con ' + (PAL.carta || 'productos').toLowerCase() + ', horarios, ubicación y WhatsApp.', 2: 'Plan Completa: ' + (PAL.carta || 'productos').toLowerCase() + ' con fotos y categorías, galería y preguntas frecuentes.', 3: 'Plan ' + nm + ': el cliente arma el pedido en la web y llega armado al WhatsApp del local.', 4: P4 === 'programado' ? 'Plan ' + nm + ': además elige el día y la hora de retiro o entrega.' : 'Plan ' + nm + ': reserva de lugar en cada clase, con cupo y recordatorio.', 5: 'Plan ' + nm + ': el dueño edita productos, precios y "agotado" desde su panel, con resumen del mes.' }; }
+    '<span>Plan:</span>' + VIS.map(function (n) { return '<a href="' + link('plan', n) + '"' + (NUMV[n] === NUMV[plan] ? ' aria-current="true"' : '') + '>' + NUMV[n] + ' · ' + NOMV[NUMV[n]] + '</a>'; }).join('');
+  if (RR) { var nm = NUMV[plan] + ' · ' + NOMV[NUMV[plan]]; TXT = { 1: 'Plan 1 · Esencial: una página con ' + (PAL.carta || 'productos').toLowerCase() + ', horarios, ubicación y WhatsApp.', 2: 'Plan 2 · Completa: ' + (PAL.carta || 'productos').toLowerCase() + ' con fotos y categorías, galería y preguntas frecuentes.', 3: 'Plan ' + nm + ': el cliente arma el pedido en la web y llega armado al WhatsApp del local.', 4: P4 === 'programado' ? 'Plan ' + nm + ': además elige el día y la hora de retiro o entrega.' : 'Plan ' + nm + ': reserva de lugar en cada clase, con cupo y confirmación al instante.', 5: 'Plan ' + nm + ': el dueño edita productos, precios y "agotado" desde la app de su negocio, con resumen del mes.' }; }
   $('plan-txt').innerHTML = esc(TXT[plan]) + (RR && RR.app && plan === 5 ? ' <a href="' + RR.app + '">Ver la app de socios →</a>' : '') + (RR && RR.completa && plan >= 3 ? ' <a href="' + RR.completa + '">Ver la tienda completa (fotos por color) →</a>' : '');
   var waBase = 'https://wa.me/' + NUM + '?text=', waTxt = 'Hola ' + e.nombre + '! Vi su web y quiero ';
   $('wa').href = waBase + encodeURIComponent(waTxt + 'consultar: ');
 
-  /* Plan 5: el dueño edita precios, "agotado", plato del día y promo desde su panel */
+  /* Plan 5: el dueño edita precios, "agotado", plato del día y promo desde la app de su negocio */
   var ED = {}; try { ED = plan === 5 ? JSON.parse(localStorage.getItem('spa_carta_' + e.sitio)) || {} : {}; } catch (er) {}
   var carta = e.carta.map(function (c) { return { cat: c.cat, items: c.items.map(function (x) { var y = Object.assign({}, x); if (ED.precios && ED.precios[x.n]) y.p = ED.precios[x.n]; y.agot = !!(ED.agot && ED.agot[x.n]); y.dia = ED.dia === x.n; return y; }) }; });
   var promo = plan >= 2 ? (ED.promo != null ? ED.promo : e.promo) : ''; if (promo) { $('promo').hidden = false; $('promo').textContent = promo; }
@@ -148,7 +151,7 @@
     var t = '*Pedido desde la web* 🛒\n' + car.map(function (x) { return '• ' + x.c + ' × ' + x.n + (x.det ? ' (' + x.det + ')' : '') + ' — ' + pesos(x.p * x.c); }).join('\n') +
       '\n\nSubtotal: ' + pesos(st) + (envio ? '\nEnvío (' + z[0] + '): ' + (env == null ? 'a coordinar' : env === 0 ? 'gratis' : pesos(env)) : '') + '\n*Total: ' + pesos(tot) + (env == null ? ' + envío' : '') + '*' +
       '\n\n' + (cuando ? '📅 Para: ' + cuando + '\n' : '') + (envio ? '🛵 Envío a: ' + ent.dir.trim() : (RB === 'gimnasio' ? '🏋️ Inscripción' : '🏠 Retiro en el local')) + '\n💵 Pago: ' + ent.pago + '\n👤 ' + nom + ' · ' + cel + (ent.nota && ent.nota.trim() ? '\n📝 ' + ent.nota.trim() : '');
-    /* Se abre WhatsApp al toque (si no, el navegador lo bloquea) y en paralelo queda la copia en el panel del dueño */
+    /* Se abre WhatsApp al toque (si no, el navegador lo bloquea) y en paralelo queda la copia en la app del dueño */
     var url = waBase.replace(NUM, NUM) + encodeURIComponent(t);
     window.open(url, '_blank');
     Reservas.iniciar({ sitio: e.sitio, col: 'encargos', clave: 'spa_p_' + e.sitio });
@@ -157,7 +160,7 @@
     $('car').innerHTML = '<button class="x" data-cerrar aria-label="Cerrar">×</button><h3>¡Listo, ' + esc(nom) + '!</h3><p>Se abrió WhatsApp con tu pedido. <b>Tocá enviar</b> para que le llegue al local. Ahí te confirman la demora.</p><p><a class="btn" href="' + url + '" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a></p>';
   }
 
-  /* ---------- Pedido desde la mesa (plan 5, ?mesa=N). En la muestra va al panel de cocina de este navegador ---------- */
+  /* ---------- Pedido desde la mesa (plan 5, ?mesa=N). En la muestra va a la cocina de la app de este navegador ---------- */
   var MK = 'gas_mesa_' + e.sitio;
   var mesaLista = function () { try { return JSON.parse(localStorage.getItem(MK)) || []; } catch (er) { return []; } };
   var mesaGuardar = function (l) { try { localStorage.setItem(MK, JSON.stringify(l.slice(-80))); } catch (er) {} };

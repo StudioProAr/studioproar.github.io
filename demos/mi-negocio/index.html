@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Mi negocio · panel</title>
+<title>La app de tu negocio</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1115"><link rel="apple-touch-icon" href="icono-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
@@ -34,7 +34,7 @@ a{color:var(--ac)}
 <body>
 <div class="in">
   <header><h1 id="tit">Mi negocio</h1><div><select id="sitio" aria-label="Negocio" style="width:auto"></select> <button class="sec" id="salir" hidden>Salir</button></div></header>
-  <form id="login" hidden><h1 id="ltit">Entrar al panel</h1><p id="ltxt">Entrá con tu mail y tu clave.</p>
+  <form id="login" hidden><h1 id="ltit">Entrar a la app de tu negocio</h1><p id="ltxt">Entrá con tu mail y tu clave.</p>
     <label>Mail<input id="em" type="email" autocomplete="username" required></label><br><br>
     <label>Clave<input id="pw" type="password" autocomplete="current-password" required minlength="6"></label><br><br>
     <label id="pw2l" hidden>Repetí la clave<input id="pw2" type="password" autocomplete="new-password" minlength="6"></label><br id="pw2br" hidden>
@@ -51,7 +51,7 @@ a{color:var(--ac)}
 <script src="../barberia/rubros.js"></script>
 <script src="../gastronomia/datos.js"></script>
 <script src="../gastronomia/rubros.js"></script>
-<script>/* Barbería plan 3 (Navaja, El Tano, Salón Alma): turnos, clientes y seña están en la app nueva */
+<script>/* Barbería plan 3 (Navaja, El Tano, Salón Alma): turnos y clientes están en la app nueva */
 (function(){var q=new URLSearchParams(location.search);if(!window.NEGOCIO&&/^(navaja|eltano|alma)$/.test(q.get("s")||"")&&q.get("viejo")!=="1")location.replace("../barberia/app.html"+location.search);})();</script>
 <!-- En un cliente: reemplazar fb-demos.js por su firebase-config.js y agregar negocio.js -->
 <script>
@@ -66,7 +66,7 @@ a{color:var(--ac)}
   if (window.NEGOCIO) NEG[window.NEGOCIO.sitio] = { n: window.NEGOCIO.nombre, t: window.NEGOCIO.secciones || ['stats'], hor: window.NEGOCIO.horario, paso: window.NEGOCIO.paso, web: window.NEGOCIO.web, pros: window.NEGOCIO.pros, g: window.NEGOCIO.g };
   var NOM = { turnos: 'Turnos', encargos: 'Encargos', stats: 'Estadísticas', clientes: 'Clientes', resumen: 'Resumen del mes', editar: 'Editar web' };
   var $ = function (id) { return document.getElementById(id); }, esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  /* Instalado como app se abre en "./" sin parámetros: vuelve al último panel usado en este equipo */
+  /* Instalado como app se abre en "./" sin parámetros: vuelve a la última app usada en este equipo */
   try { if (!location.search && !window.NEGOCIO) { var ult = localStorage.getItem('mn_ultimo'); if (ult) { location.replace('?' + ult); return; } } else if (location.search && !/alta=/.test(location.search)) localStorage.setItem('mn_ultimo', location.search.slice(1)); } catch (er) {}
   var q = new URLSearchParams(location.search), s = NEG[q.get('s')] ? q.get('s') : 'salon', vista = NEG[s].t[0], datos = {}, refs = [], vistos = null;
   var MUESTRA = q.get('muestra') === '1', app = $('app'), auth, db;
@@ -80,7 +80,7 @@ a{color:var(--ac)}
   if (!MUESTRA) { firebase.initializeApp(window.FIREBASE_CONFIG); auth = firebase.auth(); db = firebase.database(); }
   $('sitio').innerHTML = Object.keys(NEG).map(function (k) { return '<option value="' + k + '"' + (k === s ? ' selected' : '') + '>' + NEG[k].n + '</option>'; }).join('');
   $('sitio').hidden = true;
-  if (!window.NEGOCIO && !MUESTRA) document.querySelector('.in').insertAdjacentHTML('beforeend', '<p style="color:var(--soft);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:12px">Paneles de las muestras: ' + Object.keys(NEG).map(function (k) { return '<a href="?s=' + k + '">' + NEG[k].n + '</a>'; }).join(' · ') + '</p>');
+  if (!window.NEGOCIO && !MUESTRA) document.querySelector('.in').insertAdjacentHTML('beforeend', '<p style="color:var(--soft);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:12px">Apps de las muestras: ' + Object.keys(NEG).map(function (k) { return '<a href="?s=' + k + '">' + NEG[k].n + '</a>'; }).join(' · ') + '</p>');
   try { var g = localStorage.getItem('mn_sitio'); if (!q.get('s') && g && NEG[g]) { s = g; $('sitio').value = g; } localStorage.setItem('mn_sitio', s); } catch (e) {}
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   $('sitio').onchange = function () { location.search = '?s=' + this.value; };
@@ -114,11 +114,7 @@ a{color:var(--ac)}
     if (!dias.length) return '<p class="vacio">Falta cargar el horario del negocio.</p>';
     if (!diaSel || !dias.some(function (d) { return hoyIso(d) === diaSel; })) diaSel = hoyIso(dias[0]);
     var act = function (t) { return t.estado !== 'cancelado'; };
-    var recIco = function (t) { var av = (datos.av || {})[t._id], rc = (datos.rec || {})[t._id], ok = function (x) { return x >= 200 && x < 300 || x === 200; }, o = '';
-      if (av) o += ' <span title="El cliente activó el aviso del día anterior">🔔</span>';
-      if (rc) { var bien = (rc.push && ok(rc.push)) || rc.mail === 200, mal = (rc.push && !ok(rc.push)) || (rc.mail && rc.mail !== 200); o += bien ? ' <span title="Recordatorio enviado" style="color:var(--ok)">✓ recordado</span>' : mal ? ' <span title="El recordatorio falló: avisale por WhatsApp" style="color:var(--ro)">✗ no se pudo recordar</span>' : ''; }
-      else if (!av && !t.email && t.estado !== 'cancelado') o += ' <span title="Sin aviso ni mail: conviene recordarle por WhatsApp" style="opacity:.6">sin recordatorio</span>';
-      return o; };
+    var recIco = function () { return ''; };
     var cuenta = function (f) { return l.filter(function (t) { return t.fecha === f && act(t); }).length; };
     var sem = 0; dias.slice(0, 7).forEach(function (d) { sem += cuenta(hoyIso(d)); });
     var h = '<div class="kpis"><div class="kpi"><b>' + cuenta(hoy) + '</b><span>turnos hoy</span></div><div class="kpi"><b>' + sem + '</b><span>turnos en los próximos 7 días abiertos</span></div><div class="kpi"><b>' + l.filter(function (t) { return t.fecha >= hoy && t.estado === 'cancelado'; }).length + '</b><span>cancelados próximos</span></div></div>';
@@ -237,19 +233,19 @@ a{color:var(--ac)}
     x.fillStyle = '#0f1115'; x.fillRect(0, 0, 1080, 1350); x.fillStyle = '#7aa2ff'; x.font = '800 44px Figtree, sans-serif'; x.fillText(NEG[s].n, 70, 120); x.fillStyle = '#eef0f4'; x.font = '600 64px Figtree, sans-serif'; x.fillText('Resumen de ' + mesTxt(mesSel), 70, 210);
     [['Turnos atendidos', A.turnos], ['Facturado (estimado)', pesos(A.ing)], ['Clientes', A.clientes + ' (' + A.nuevos + ' nuevos)'], ['Cancelados', A.canc]].forEach(function (k, i) { var y = 300 + i * 150; x.fillStyle = '#181b22'; x.fillRect(70, y, 940, 120); x.fillStyle = '#9aa3b2'; x.font = '400 32px Figtree, sans-serif'; x.fillText(k[0], 100, y + 48); x.fillStyle = '#eef0f4'; x.font = '800 48px Figtree, sans-serif'; x.fillText(String(k[1]), 100, y + 100); });
     var y = 940; x.fillStyle = '#9aa3b2'; x.font = '600 30px Figtree, sans-serif'; x.fillText('POR PROFESIONAL', 70, y); Object.keys(A.pro || {}).slice(0, 5).forEach(function (k, i) { x.fillStyle = '#eef0f4'; x.font = '400 34px Figtree, sans-serif'; x.fillText(k + ': ' + A.pro[k][0] + ' turnos · ' + pesos(A.pro[k][1]), 70, y + 55 + i * 50); });
-    x.fillStyle = '#9aa3b2'; x.font = '400 26px Figtree, sans-serif'; x.fillText('Panel hecho por StudioProAr', 70, 1300);
+    x.fillStyle = '#9aa3b2'; x.font = '400 26px Figtree, sans-serif'; x.fillText('App hecha por StudioProAr', 70, 1300);
     c.toBlob(function (b) { bajar(b, nom + '.png'); });
   }
   var DSEM = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
   function webBase() { var W = datos.web || {}, E0 = (window.BASE_WEB || {})[s] || {}; return { serv: (W.serv || E0.serv || []).map(function (x) { return x.slice(); }), hor: JSON.parse(JSON.stringify(W.hor || NEG[s].hor || {})), promo: W.promo || '', vac: W.vac || { desde: '', hasta: '', txt: 'Vacaciones' } }; }
   function editarV() {
     if (!webEd) webEd = webBase(); var W = webEd, inp = function (f, v, extra) { return '<input data-f="' + f + '" value="' + esc(v) + '"' + (extra || '') + '>'; };
-    var h = '<p style="color:var(--soft)">Lo que cambies acá se ve en tu web al guardar.' + (MUESTRA ? ' En esta muestra se guarda solo en este navegador: abrí la web de muestra en Turnos Pro para ver el cambio.' : '') + '</p>';
+    var h = '<p style="color:var(--soft)">Lo que cambies acá se ve en tu web al guardar.' + (MUESTRA ? ' En esta muestra se guarda solo en este navegador: abrí la web de muestra en el plan Autogestionable para ver el cambio.' : '') + '</p>';
     h += '<h2>Servicios y precios</h2>' + W.serv.map(function (x, i) { return '<div class="it" style="grid-template-columns:2fr 1fr 1fr auto">' + inp('serv.' + i + '.0', x[0], ' aria-label="Servicio"') + inp('serv.' + i + '.1', x[1], ' aria-label="Duración (ej. 40 min o 1 h 30)"') + inp('serv.' + i + '.2', x[2], ' inputmode="numeric" aria-label="Precio"') + '<button class="sec" data-delserv="' + i + '" aria-label="Quitar">✕</button></div>'; }).join('') + '<p><button class="sec" data-addserv="1">+ Agregar servicio</button></p>';
     h += '<h2>Horarios</h2>' + [1, 2, 3, 4, 5, 6, 0].map(function (d) { var x = W.hor[d]; return '<div class="it" style="grid-template-columns:60px auto 1fr 1fr"><b>' + DSEM[d] + '</b><label><input type="checkbox" data-abre="' + d + '"' + (x ? ' checked' : '') + ' style="width:auto"> abierto</label>' + (x ? inp('hor.' + d + '.0', x[0], ' inputmode="numeric" aria-label="Abre (hora)"') + inp('hor.' + d + '.1', x[1], ' inputmode="numeric" aria-label="Cierra (hora)"') : '<span></span><span></span>') + '</div>'; }).join('');
     h += '<h2>Promo del momento</h2>' + inp('promo', W.promo, ' placeholder="Ej.: Martes y miércoles, corte + barba $15.000"') + '<p style="color:var(--soft);font-size:13px">Aparece como franja arriba de la web. Dejalo vacío para sacarla.</p>';
     h += '<h2>Vacaciones o feriado</h2><div class="it" style="grid-template-columns:1fr 1fr 2fr">' + '<input type="date" data-f="vac.desde" value="' + esc(W.vac.desde) + '" aria-label="Desde"><input type="date" data-f="vac.hasta" value="' + esc(W.vac.hasta) + '" aria-label="Hasta">' + inp('vac.txt', W.vac.txt, ' aria-label="Texto"') + '</div><p style="color:var(--soft);font-size:13px">Esos días la web avisa que está cerrado y no deja reservar.</p>';
-    h += '<h2>Fotos</h2><p style="color:var(--soft)">' + (MUESTRA ? 'En tu panel real subís fotos desde el celu con el botón "Subir foto" (se achican solas).' : '<button class="sec" disabled>Subir foto</button> (próximamente)') + '</p>';
+    h += '<h2>Fotos</h2><p style="color:var(--soft)">' + (MUESTRA ? 'En la app real subís fotos desde el celu con el botón "Subir foto" (se achican solas).' : '<button class="sec" disabled>Subir foto</button> (próximamente)') + '</p>';
     h += '<p><button class="btn" data-gweb="1">Guardar cambios</button> <button class="sec" data-rweb="1">Deshacer</button> <a class="sec" style="text-decoration:none" target="_blank" rel="noopener" href="' + esc(NEG[s].webPro || NEG[s].web || '#') + '">Ver mi web</a> <span id="gmsg"></span></p>';
     return h;
   }
@@ -425,8 +421,6 @@ a{color:var(--ac)}
       usar(p.id); var d = datosP[p.id];
       on('r/' + p.id + '/turnos/lista', function (sn) { var a = []; sn.forEach(function (c) { var v = c.val(); v._id = c.key; a.push(v); }); a.sort(function (x, y) { return (x.fecha + String(x.ini).padStart(4, '0')) < (y.fecha + String(y.ini).padStart(4, '0')) ? -1 : 1; }); if (vistos && a.some(function (x) { return !vistos[x._id]; })) beep(); vistos = vistos || {}; a.forEach(function (x) { vistos[x._id] = 1; }); d.turnos.length = 0; [].push.apply(d.turnos, a); });
       on('r/' + p.id + '/turnos/ocupado', function (sn) { var o = sn.val() || {}; Object.keys(d.ocup).forEach(function (k) { delete d.ocup[k]; }); Object.keys(o).forEach(function (k) { d.ocup[k] = o[k]; }); });
-      on('r/' + p.id + '/turnos/avisos', function (sn) { d.av = sn.val() || {}; });
-      on('r/' + p.id + '/turnos/recordados', function (sn) { d.rec = sn.val() || {}; });
     });
     on('sitios/' + s + '/stats', function (sn) { datos.stats = sn.val() || {}; });
     on('r/' + s + '/web', function (sn) { datos.web = sn.val() || {}; });
@@ -440,8 +434,7 @@ a{color:var(--ac)}
       if (t === 'cocina' || t === 'carta' || t === 'resumen') return;
       if (t === 'reservas') { var rr = db.ref('r/' + s + '/turnos/lista'); refs.push(rr); rr.on('value', function (sn) { var a = []; sn.forEach(function (c) { var v = c.val(); v._id = c.key; a.push(v); }); datos.reservas = a; pinta(); }); var ro2 = db.ref('r/' + s + '/turnos/ocupado'); refs.push(ro2); ro2.on('value', function (sn) { datos.ocup = sn.val() || {}; pinta(); }); return; }
       if (t === 'turnos') { var ro = db.ref('r/' + s + '/turnos/ocupado'); refs.push(ro); ro.on('value', function (sn) { datos.ocup = sn.val() || {}; pinta(); });
-        var rav = db.ref('r/' + s + '/turnos/avisos'); refs.push(rav); rav.on('value', function (sn) { datos.av = sn.val() || {}; pinta(); }, function () {});
-        var rrc = db.ref('r/' + s + '/turnos/recordados'); refs.push(rrc); rrc.on('value', function (sn) { datos.rec = sn.val() || {}; pinta(); }, function () {}); }
+        }
       var r = t === 'stats' ? db.ref('sitios/' + s + '/stats') : db.ref('r/' + s + '/' + t + '/lista');
       refs.push(r);
       r.on('value', function (sn) {
@@ -515,7 +508,7 @@ a{color:var(--ac)}
   if (MUESTRA) {
     $('login').hidden = true; $('salir').hidden = true;
     if (q.get('vista') === 'seg') { NEG[s].t = NEG[s].t.filter(function (t) { return t !== 'editar' && t !== 'carta'; }); if (NEG[s].t.indexOf(vista) < 0) vista = NEG[s].t[0]; } /* vista de seguimiento: sin edición */
-    document.querySelector('.in').insertAdjacentHTML('afterbegin', '<p style="background:#fff3cd;color:#5c4400;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px">Panel de muestra con datos de ejemplo. En tu panel real ves tus turnos y visitas reales, con usuario y clave.</p>');
+    document.querySelector('.in').insertAdjacentHTML('afterbegin', '<p style="background:#fff3cd;color:#5c4400;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 12px">App de muestra con datos de ejemplo. En la app real de tu negocio ves tus turnos y visitas reales, con usuario y clave.</p>');
     if (PRO) datosMuestraPro(); else if (G) datosMuestraG(); else datosMuestra(); pinta(); if (G && gPlan === 5) setInterval(function () { if (vista === 'cocina') pinta(); }, 3000); return;
   }
   auth.languageCode = 'es';

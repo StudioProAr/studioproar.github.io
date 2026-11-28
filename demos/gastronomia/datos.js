@@ -1,5 +1,5 @@
 /* Datos de ejemplo de la muestra gastronómica (negocios ficticios, precios de ejemplo).
-   En un cliente real esto sale de su panel ("Editar carta") o de este archivo. */
+   En un cliente real esto sale de la app de su negocio ("Editar carta") o de este archivo. */
 window.GASTRO = {
   parrilla: {
     sitio: 'tranquera', nombre: 'La Tranquera', titulo: 'La Tranquera · Parrilla', zona: 'Parrilla y pastas · San Fernando',

@@ -97,7 +97,7 @@ footer{background:var(--menta);padding:24px 0;font-size:13px;color:var(--soft)}
 <div class="serv"><span class="ic">🛁</span><div><h3>Baño y corte de uñas</h3><p>60 min · <b>$15.000</b></p></div></div>
 </div></div></section>
 <svg class="ola" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C420,0 1020,60 1440,10 L1440,60 Z" fill="#ece9fb"/></svg>
-<section id="turnos" class="lila"><div class="in"><h2>Sacá turno en 3 pasos</h2><p class="sub">El turno queda confirmado al instante y te lo recordamos por WhatsApp el día anterior.</p>
+<section id="turnos" class="lila"><div class="in"><h2>Sacá turno en 3 pasos</h2><p class="sub">El turno queda confirmado al instante y lo podés guardar o cancelar con un toque.</p>
 <div class="turno">
   <div class="pt"><span class="n">1</span><h3>¿Qué necesita?</h3><label for="sv">Servicio</label><select id="sv"></select><label for="mas">Nombre de tu mascota</label><input id="mas" maxlength="30" placeholder="Ej: Rocco"><label for="due">Tu nombre</label><input id="due" maxlength="40" placeholder="Nombre y apellido"><label for="celv">Tu celular</label><input id="celv" type="tel" inputmode="tel" maxlength="20" placeholder="1155554444" autocomplete="tel-national" required><label for="mailv">Tu mail (opcional)</label><input id="mailv" type="email" maxlength="80" placeholder="para recibir la confirmación" autocomplete="email"></div>
   <div class="pt"><span class="n">2</span><h3>¿Qué día?</h3><div class="dias" id="dias"></div></div>
@@ -120,7 +120,7 @@ footer{background:var(--menta);padding:24px 0;font-size:13px;color:var(--soft)}
 const $=id=>document.getElementById(id),D=['dom','lun','mar','mié','jue','vie','sáb'],HOR={1:[9,20],2:[9,20],3:[9,20],4:[9,20],5:[9,20],6:[9,13]},PASO=30,KEY='vet_turnos';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),hh=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 const dias=[];for(let i=0;i<21&&dias.length<10;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);if(HOR[d.getDay()])dias.push(d);}
-/* ocupación de ejemplo: misma fórmula que el panel */
+/* ocupación de ejemplo: misma fórmula que la app del negocio */
 function ocup(d){const [a,c]=HOR[d.getDay()],n=(c-a)*60/PASO,sem=Math.floor(d.getTime()/864e5),s=new Set();for(let x=0,k=3+sem%2;x<k;x++){const ini=(sem*5+x*13+x*x*7)%n,len=1+((sem+x*2)%3);for(let j=0;j<len;j++)s.add(a*60+(ini+j)*PASO);}return s;}
 Reservas.iniciar({sitio:'vet',col:'turnos',clave:KEY,paso:PASO});
 const guard=()=>Reservas.lista();

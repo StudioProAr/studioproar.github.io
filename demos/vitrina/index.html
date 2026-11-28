@@ -33,7 +33,7 @@ h3.pl{font-size:16px;margin:18px 0 8px;color:var(--su)}
 <body><div class="in">
 <header><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 18L6 32l14 14M44 18l14 14-14 14" fill="none" stroke="#1452E6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 14L28 50" stroke="#0B1220" stroke-width="6" stroke-linecap="round"/></svg><b class="wm">Studio<span>Pro</span><i>Ar</i></b></header>
 <h1>Muestrario</h1>
-<p class="sub">Cada negocio recibe dos cosas: <b>su web</b> (lo que ven sus clientes) y <b>su panel</b> (privado, se instala como app). Todo lo que ves acá es de ejemplo.</p>
+<p class="sub">Cada negocio recibe dos cosas: <b>su web</b> (lo que ven sus clientes) y <b>la app de su negocio</b> (privada, se instala en el celular). Todo lo que ves acá es de ejemplo.</p>
 
 <nav class="ir" id="ir"></nav>
 <div id="rubros"></div>
@@ -41,33 +41,33 @@ h3.pl{font-size:16px;margin:18px 0 8px;color:var(--su)}
 <h2 id="otras">Otras muestras (una por rubro)</h2>
 <div id="otros"></div>
 
-<p class="nota">Las webs de muestra guardan los turnos y pedidos solo en este navegador. Los paneles muestran datos inventados y no piden clave; el panel real de cada cliente es privado, con su usuario y contraseña.</p>
+<p class="nota">Los turnos de la barbería (planes 3 y 4) van a una base de prueba; las demás muestras guardan solo en este navegador. Las apps de muestra tienen datos inventados y no piden clave; la app real de cada negocio es privada, con su usuario y contraseña.</p>
 </div>
 <script src="../barberia/rubros.js"></script>
 <script src="../gastronomia/datos.js"></script>
 <script src="../gastronomia/rubros.js"></script>
 <script>
 var $=function(i){return document.getElementById(i);};
-var fila=function(n,w,p){return '<div class="fila"><span>'+n+'</span><a class="b web" href="'+w+'">Web</a>'+(p?'<a class="b" href="'+p+'">Panel</a>':'<span></span>')+'</div>';};
+var fila=function(n,w,p){return '<div class="fila"><span>'+n+'</span><a class="b web" href="'+w+'">Web</a>'+(p?'<a class="b" href="'+p+'">App</a>':'<span></span>')+'</div>';};
 var plan=function(t,d){return '<div class="plan"><b>'+t+'</b><small>'+d+'</small></div>';};
 var COL={urbano:'#d4a24c',clasico:'#7a1f1f',mujer:'#b5546c',parrilla:'#8e2b1f',cafe:'#4f7a5a'};COL.urbano2='#f2c230';
-var PT=[['esencial','Esencial','Una página, turnos por WhatsApp. Panel: estadísticas.'],['completa','Completa','Más secciones y galería grande. Turnos por WhatsApp.'],['turnos','Turnos','Reserva online con confirmación, recordatorio y cancelación. Panel: agenda.'],['pro','Turnos Pro','Elegir profesional. Panel: agenda por profesional, fichas, editar web y resumen del mes.']];
+var PT=[['esencial','Esencial','Una página, turnos por WhatsApp. App: estadísticas.'],['completa','Completa','Más secciones y galería grande. Turnos por WhatsApp.'],['turnos','Turnos','El cliente reserva solo: turno confirmado al instante, que guarda o cancela con un toque. App: agenda y fichas de clientes.'],['pro','Autogestionable','Elegir profesional. App: agenda por profesional, fichas, editar web y resumen del mes.']];
 var T=[{id:'barberia',n:'Barberías y peluquerías',est:[['urbano','navaja','Barbería urbana','Navaja Norte'],['clasico','eltano','Barbería clásica','Barbería El Tano'],['mujer','alma','Salón de mujer','Salón Alma']]}];
 Object.keys(RUBROS_T).forEach(function(r){var R=RUBROS_T[r];T.push({id:r,n:R.nombre,est:R.est.map(function(x){var e=R.E[x[0]];return [x[0],e.sitio,x[1],e.nombre];})});});
-var C=[{id:'resto',n:'Restaurantes, cafés y cervecerías',planes:{1:'Esencial',2:'Completa',3:'Pedidos',4:'Reservas',5:'Salón Pro'},desc:{3:'Carrito → WhatsApp del local, retiro o envío por zona.',4:'Reserva de mesa con cupo.',5:'QR por mesa a la cocina, carta editable y resumen.'},est:[['parrilla','tranquera','Parrilla y bodegón','La Tranquera'],['cafe','ribera','Café y brunch','Café Ribera'],['urbano','lupulo','Cervecería y burgers','Lúpulo Norte']],mesa:1}];
+var C=[{id:'resto',n:'Restaurantes, cafés y cervecerías',planes:{1:'Esencial',2:'Completa',3:'Pedidos',4:'Reservas',5:'Autogestionable'},desc:{3:'Carrito → WhatsApp del local, retiro o envío por zona.',4:'Pedidos por la web y reserva de mesa con cupo.',5:'QR por mesa a la cocina, carta editable y resumen.'},est:[['parrilla','tranquera','Parrilla y bodegón','La Tranquera'],['cafe','ribera','Café y brunch','Café Ribera'],['urbano','lupulo','Cervecería y burgers','Lúpulo Norte']],mesa:1}];
 Object.keys(CATALOGO_R).forEach(function(r){var R=CATALOGO_R[r],pl={1:'Esencial',2:'Completa'};Object.keys(R.planes).forEach(function(k){pl[k]=R.planes[k];});C.push({id:r,n:R.nombre,planes:pl,p4:R.p4,est:R.est.map(function(x){var e=R.E[x[0]];return [x[0],e.sitio,x[1],e.nombre];})});});
 var h='',ir='';
 T.forEach(function(r){ir+='<a href="#r-'+r.id+'">'+r.n+'</a>';
   h+='<h2 id="r-'+r.id+'">'+r.n+'</h2><div class="planes">'+PT.map(function(p,i){return plan((i+1)+' · '+p[1],p[2]);}).join('')+'</div><div class="grid">'+r.est.map(function(x){
     var w=function(p){return '../barberia/?'+(r.id==='barberia'?'':'rubro='+r.id+'&')+'estilo='+x[0]+'&plan='+p;},pa=function(p){return '../mi-negocio/?s='+x[1]+'&muestra=1&plan='+(p==='completa'?'esencial':p);};
     return '<div class="card"><h3><i class="sw" style="background:'+(COL[x[0]])+'"></i>'+x[2]+'</h3><p>'+x[3]+'</p>'+PT.map(function(p){return fila(p[1],w(p[0]),pa(p[0]));}).join('')+'</div>';}).join('')+'</div>';});
-C.forEach(function(r){ir+='<a href="#r-'+r.id+'">'+r.n+'</a>';var ks=Object.keys(r.planes);
-  h+='<h2 id="r-'+r.id+'">'+r.n+'</h2><div class="planes">'+ks.map(function(k){return plan(k+' · '+r.planes[k],(r.desc&&r.desc[k])||({1:'Una página con lo esencial, WhatsApp y ubicación.',2:'Con fotos, categorías, galería y preguntas frecuentes.',3:'Carrito que llega armado al WhatsApp del local.',4:r.p4==='programado'?'El cliente elige día y hora de retiro o entrega.':'Reserva de lugar con cupo.',5:'El dueño edita productos y precios, con resumen del mes.'})[k]);}).join('')+'</div><div class="grid">'+r.est.map(function(x){
+C.forEach(function(r){ir+='<a href="#r-'+r.id+'">'+r.n+'</a>';var ks=Object.keys(r.planes).filter(function(k){return k!=='3'||!r.planes[4];}),NV={1:1,2:2,3:3,4:3,5:4},NM={1:'Esencial',2:'Completa',3:'Turnos, reservas o pedidos',4:'Autogestionable'};
+  h+='<h2 id="r-'+r.id+'">'+r.n+'</h2><div class="planes">'+ks.map(function(k){return plan(NV[k]+' · '+NM[NV[k]],(r.desc&&r.desc[k])||({1:'Una página con lo esencial, WhatsApp y ubicación.',2:'Con fotos, categorías, galería y preguntas frecuentes.',3:'Carrito que llega armado al WhatsApp del local.',4:r.p4==='programado'?'Pedidos por la web; el cliente elige día y hora de retiro o entrega.':'Pedidos por la web y reserva de lugar con cupo.',5:'El dueño edita productos y precios, con resumen del mes.'})[k]);}).join('')+'</div><div class="grid">'+r.est.map(function(x){
     var w=function(p){return r.id==='ropa'?'../ropa/?estilo='+({parrilla:'femenina',cafe:'minimal',urbano:'urbano'}[x[0]]||'urbano')+'&plan='+p:'../gastronomia/?'+(r.id==='resto'?'':'rubro='+r.id+'&')+'estilo='+x[0]+'&plan='+p;},pa=function(p){return '../mi-negocio/?s='+x[1]+'&muestra=1&plan='+p;};
-    return '<div class="card"><h3><i class="sw" style="background:'+(x[0]==='urbano'?'#f2c230':COL[x[0]])+'"></i>'+x[2]+'</h3><p>'+x[3]+'</p>'+ks.map(function(k){return fila(k+' · '+r.planes[k],w(k),pa(k));}).join('')+(r.mesa?fila('Mesa (QR)',w(5)+'&mesa=4',''):'')+'</div>';}).join('')+'</div>';});
+    return '<div class="card"><h3><i class="sw" style="background:'+(x[0]==='urbano'?'#f2c230':COL[x[0]])+'"></i>'+x[2]+'</h3><p>'+x[3]+'</p>'+ks.map(function(k){return fila(NV[k]+' · '+NM[NV[k]],w(k),pa(k));}).join('')+(r.mesa?fila('Mesa (QR)',w(5)+'&mesa=4',''):'')+'</div>';}).join('')+'</div>';});
 $('ir').innerHTML=ir+'<a href="#otras">Otras muestras</a>';$('rubros').innerHTML=h;
 var O=[['Gimnasio · App de socios (Ribera Training)','App','../gimnasio/','../gimnasio/app.html'],['Velas · Luciérnaga','Autogestionable','https://luciernaga-prueba.pages.dev/',''],['ISP · NetSur Fibra','Empresa','https://netsur-prueba.pages.dev/','']];
-$('otros').innerHTML='<div class="grid otros">'+O.map(function(x){return '<div class="card"><h3>'+x[0]+'<span class="tag">'+x[1]+'</span></h3><div class="fila"><a class="b web" href="'+x[2]+'">Web</a>'+(x[3]?'<a class="b" href="'+x[3]+'">Panel</a>':'<span></span>')+'</div></div>';}).join('')+'</div>';
+$('otros').innerHTML='<div class="grid otros">'+O.map(function(x){return '<div class="card"><h3>'+x[0]+'<span class="tag">'+x[1]+'</span></h3><div class="fila"><a class="b web" href="'+x[2]+'">Web</a>'+(x[3]?'<a class="b" href="'+x[3]+'">App</a>':'<span></span>')+'</div></div>';}).join('')+'</div>';
 </script>
 </body>
 </html>

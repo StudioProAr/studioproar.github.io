@@ -60,7 +60,7 @@
   var pet = { hor: H6(9, 20),
     gal: ['1587300003388-59208cc962cb', '1583337130417-3346a1be7dee', '1514888286974-6c03e2ca1dba'],
     zonas: [['San Fernando', 1500], ['Victoria', 2000], ['Tigre', 2500], ['Otra zona', null]], minimo: 15000, gratis: 50000, promo: 'Bolsa de 15 kg: envío gratis',
-    faq: [['¿Llevan el alimento a domicilio?', 'Sí, en el día si pedís antes de las 15.'], ['¿Tienen peluquería canina?', 'Sí, con turno por WhatsApp.'], ['¿Hacen recordatorio de compra?', 'Si querés, te avisamos cuando se está por terminar la bolsa.']],
+    faq: [['¿Llevan el alimento a domicilio?', 'Sí, en el día si pedís antes de las 15.'], ['¿Tienen peluquería canina?', 'Sí, con turno por WhatsApp.'], ['¿Me avisan cuando se termina el alimento?', 'Si querés, te avisamos cuando se está por terminar la bolsa.']],
     carta: [
       { cat: 'Alimento perros', items: [{ n: 'Alimento adulto razas medianas', d: 'Premium', p: 52000, f: '1587300003388-59208cc962cb', op: [{ t: 'Bolsa', o: [['7,5 kg', 0], ['15 kg', 40000]] }] }, { n: 'Alimento cachorro', d: 'Premium', p: 34000, op: [{ t: 'Bolsa', o: [['3 kg', 0], ['7,5 kg', 38000]] }] }] },
       { cat: 'Alimento gatos', items: [{ n: 'Alimento gato adulto', d: 'Premium', p: 31000, f: '1514888286974-6c03e2ca1dba', op: [{ t: 'Bolsa', o: [['3 kg', 0], ['7,5 kg', 36000]] }] }, { n: 'Piedras sanitarias', d: 'Bolsa 4 kg', p: 6500 }] },
