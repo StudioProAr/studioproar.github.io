@@ -51,6 +51,8 @@ a{color:var(--ac)}
 <script src="../barberia/rubros.js"></script>
 <script src="../gastronomia/datos.js"></script>
 <script src="../gastronomia/rubros.js"></script>
+<script>/* Barbería plan 3 (Navaja, El Tano, Salón Alma): turnos, clientes y seña están en la app nueva */
+(function(){var q=new URLSearchParams(location.search);if(!window.NEGOCIO&&/^(navaja|eltano|alma)$/.test(q.get("s")||"")&&q.get("viejo")!=="1")location.replace("../barberia/app.html"+location.search);})();</script>
 <!-- En un cliente: reemplazar fb-demos.js por su firebase-config.js y agregar negocio.js -->
 <script>
 (function () {
