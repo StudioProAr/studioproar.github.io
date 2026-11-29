@@ -9,6 +9,9 @@
         Reservas.alCambiar(fn) */
 (function () {
   var cfg = {}, caches = {}, subs = {}, fns = [], db = null;
+  /* Para meter una dirección en un href: solo se escapan las comillas.
+     Ojo: el esc() de los textos borra los "&" y eso rompía el link de cancelar. */
+  function atr(x) { return String(x == null ? '' : x).replace(/"/g, '&quot;'); }
   function local() { try { return JSON.parse(localStorage.getItem(cfg.clave)) || []; } catch (e) { return []; } }
   function avisar() { fns.forEach(function (f) { try { f(); } catch (e) {} }); }
   function clave() { var a = new Uint8Array(12), c = 'abcdefghijkmnpqrstuvwxyz23456789', r = ''; (window.crypto || window.msCrypto).getRandomValues(a); for (var i = 0; i < a.length; i++) r += c[a[i] % c.length]; return r; }
@@ -131,7 +134,7 @@
       /* 06-11: la lista "Tus turnos" ya no se muestra en la web (la confirmación va por WhatsApp, imagen y calendario) */
       if (el) el.innerHTML = ''; return;
       var l = R.mios(), esc = function (x) { return String(x || '').replace(/[<>&"]/g, ''); };
-      el.innerHTML = l.length ? '<div class="mios"><b>Tus turnos</b>' + l.map(function (t) { return '<div>' + esc(t.servicio) + ' · ' + R.fechaTxt(t.fecha, t.ini) + (t.baja ? ' · <a href="' + esc(t.baja) + '">Cancelar</a>' : '') + '</div>'; }).join('') + '</div>' : '';
+      el.innerHTML = l.length ? '<div class="mios"><b>Tus turnos</b>' + l.map(function (t) { return '<div>' + esc(t.servicio) + ' · ' + R.fechaTxt(t.fecha, t.ini) + (t.baja ? ' · <a href="' + atr(t.baja) + '">Cancelar</a>' : '') + '</div>'; }).join('') + '</div>' : '';
     },
     /* Tarjeta de confirmación: calendario, WhatsApp y "Tus turnos". o: {id,negocio,servicio,fecha,ini,min,nombre,lugar,waNum,baja,mail} */
     tarjeta: function (o) {
@@ -147,7 +150,7 @@
         '<a class="conf-wa" href="' + wa + '" target="_blank" rel="noopener">Guardar en WhatsApp</a>' +
         '<a href="#" class="conf-img">Guardar imagen del turno</a>' +
         '<a href="' + g + '" target="_blank" rel="noopener">Google Calendar</a></div>' +
-        '<small>Te queda guardado en esta web, en "Tus turnos".' + (o.mail ? ' También te lo mandamos a ' + esc(o.mail) + ' (si no lo ves, revisá Spam).' : '') + (o.baja ? ' ¿No podés ir? <a href="' + esc(o.baja) + '">Cancelá el turno</a> así lo libera para otra persona.' : '') + '</small></div>';
+        '<small>Te queda guardado en esta web, en "Tus turnos".' + (o.mail ? ' También te lo mandamos a ' + esc(o.mail) + ' (si no lo ves, revisá Spam).' : '') + (o.baja ? ' ¿No podés ir? <a href="' + atr(o.baja) + '">Cancelá el turno</a> así lo libera para otra persona.' : '') + '</small></div>';
     },
     lista: function () { return R.modo === 'real' ? (caches[cfg.sitio] || []) : local(); },
     alCambiar: function (f) { fns.push(f); },
